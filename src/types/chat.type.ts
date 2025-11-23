@@ -1,3 +1,5 @@
+import { MESSAGE_ROLE } from '@/constant'
+
 export interface AskQuestion {
   session_id: string
   message: string
@@ -5,10 +7,70 @@ export interface AskQuestion {
 
 export interface AIResponse {
   message: string
-  answer: string
+  answer: string | AIScheduleResponse
+}
+
+export interface AIScheduleResponse {
+  message: string
+  data: ScheduleData
+}
+
+export interface ScheduleData {
+  location: string
+  duration_days: number
+  start_date: string
+  end_date: string
+  weather_summary: WeatherSummary
+  trip_cover_image?: string
+  itinerary: ItineraryDay[]
+  accommodation: Accommodation
+  tips?: string[]
+  user_id: string
+  trip_id: string
+}
+
+export interface WeatherSummary {
+  avg_temp: number
+  condition: string
+  notes?: string
+}
+
+export interface ItineraryDay {
+  day: number
+  title: string
+  activities: Activity[]
+}
+
+export interface Activity {
+  time_start: string
+  time_end: string
+  description: string
+  type: 'Food' | 'Attraction' | 'Transport' | string
+}
+
+export interface Accommodation {
+  name: string
+  address: string
+  price_range: string
+  notes?: string
+}
+
+export interface ChatHistory {
+  _id: string
+  user_id: string
+  session_id: string
+  created_at: string
+  messages: Message[]
 }
 
 export interface Message {
-  role: 'user' | 'assistant'
+  role: MESSAGE_ROLE
   content: string
+  timestamp: string
+  data?: ScheduleData
+}
+
+export interface ChatMessageBySessionId {
+  session_id: string
+  messages: Message[]
 }

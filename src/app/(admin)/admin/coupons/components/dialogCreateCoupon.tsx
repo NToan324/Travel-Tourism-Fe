@@ -6,7 +6,7 @@ import { GoPlus } from 'react-icons/go'
 import { NumericFormat } from 'react-number-format'
 import z from 'zod'
 
-import Loading from '@/components/loading'
+import Loading from '@/components/main/loading'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

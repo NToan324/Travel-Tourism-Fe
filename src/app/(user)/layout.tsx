@@ -1,11 +1,21 @@
 import type { Metadata } from 'next'
 import { ToastContainer } from 'react-toastify'
 
+import 'react-loading-skeleton/dist/skeleton.css'
 import '@/app/globals.css'
+
+import { Roboto } from 'next/font/google'
+import { SkeletonTheme } from 'react-loading-skeleton'
 
 import { MainLayout } from '@/components/layout'
 import { Provider } from '@/providers/provider'
 import { CommonLayoutProps } from '@/types/common.type'
+
+const roboto = Roboto({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-roboto',
+})
 
 export const metadata: Metadata = {
   title: 'Triply',
@@ -16,9 +26,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: CommonLayoutProps) {
   return (
     <html lang="en">
-      <body className={`antialiased`}>
+      <body className={`antialiased ${roboto.className}`}>
         <Provider>
-          <MainLayout>{children}</MainLayout>
+          <SkeletonTheme baseColor="#e5e7eb" highlightColor="#fff1f2">
+            <MainLayout>{children}</MainLayout>
+          </SkeletonTheme>
           <ToastContainer autoClose={2000} />
         </Provider>
       </body>

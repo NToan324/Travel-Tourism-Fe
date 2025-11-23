@@ -7,9 +7,9 @@ import { DialogCreateProduct } from '@admin/admin/products/components/dialogCrea
 import UpdateProduct from '@admin/admin/products/components/updateProduct'
 import { HiOutlineTrash } from 'react-icons/hi'
 
-import DialogDelete from '@/components/dialogDelete'
-import Loading from '@/components/loading'
-import PaginationCustom from '@/components/paginationCustom'
+import DialogDelete from '@/components/main/dialogDelete'
+import Loading from '@/components/main/loading'
+import PaginationCustom from '@/components/main/paginationCustom'
 import HeaderTitleAdmin from '@/components/ui/headerTitleAdmin'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import useBrand from '@/hooks/useBrand'

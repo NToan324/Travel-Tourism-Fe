@@ -2,7 +2,6 @@
 
 import { useCallback, useState } from 'react'
 import Image from 'next/image'
-import { toastError } from '@components/toastify'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useDropzone } from 'react-dropzone'
 import { useForm } from 'react-hook-form'
@@ -11,8 +10,9 @@ import { IoIosClose } from 'react-icons/io'
 import { MdOutlineCloudUpload } from 'react-icons/md'
 import z from 'zod'
 
-import { Combobox } from '@/components/comboBox'
-import Loading from '@/components/loading'
+import { Combobox } from '@/components/main/comboBox'
+import Loading from '@/components/main/loading'
+import { toastError } from '@/components/main/toastify'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

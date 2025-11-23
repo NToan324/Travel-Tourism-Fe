@@ -1,12 +1,12 @@
 export interface Signup {
   email: string
   password: string
-  address: string
   fullName: string
 }
 
 export interface SigninResponse {
   accessToken: string
+  refreshToken: string
   user: User
 }
 
@@ -20,20 +20,28 @@ export interface Signin {
   password: string
 }
 
-export interface User {
-  id: string
-  email: string
-  name: string
-  role: string
-  loyaltyPoint: number
-}
-
 export interface VerifyCode {
-  user_id: string
-  otp_code: string
+  userId: string
+  otp: string
 }
 
 export interface ResetPassword {
-  id: string
+  resetToken: string
   password: string
+}
+
+export interface User {
+  id: string
+  email: string
+  fullName: string
+  address: string
+  avatar: string
+  role: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface ForgotPasswordResponse {
+  userId: string
+  expireIn: number
 }

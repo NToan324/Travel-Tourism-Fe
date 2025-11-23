@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
-import { toastError } from '@components/toastify'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useDropzone } from 'react-dropzone'
 import { useFieldArray, useForm } from 'react-hook-form'
@@ -13,7 +12,8 @@ import { MdOutlineCloudUpload } from 'react-icons/md'
 import { NumericFormat } from 'react-number-format'
 import z from 'zod'
 
-import Loading from '@/components/loading'
+import Loading from '@/components/main/loading'
+import { toastError } from '@/components/main/toastify'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,

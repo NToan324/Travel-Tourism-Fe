@@ -8,9 +8,11 @@ import { useForm } from 'react-hook-form'
 import { LuEye, LuEyeOff } from 'react-icons/lu'
 import z from 'zod'
 
+import Loading from '@/components/main/loading'
 import { Button } from '@/components/ui/button'
 import { FloatingInput, FloatingLabel } from '@/components/ui/floating-label-input'
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form'
+import { useAuth } from '@/hooks/useAuth'
 import { authSchema } from '@/schemas/auth.schema'
 
 export default function page() {
@@ -23,11 +25,10 @@ export default function page() {
   })
 
   const [showPassword, setShowPassword] = useState(false)
-  // const { mutate: loginMutate, isPending: isPendingLogin } = useAuth().signin
+  const { mutate: loginMutate, isPending: isPendingLogin } = useAuth().signin
 
   const handleLogin = (data: z.infer<typeof authSchema.login>) => {
-    console.log('Login:', data)
-    // loginMutate(data)
+    loginMutate(data)
   }
 
   return (
@@ -110,12 +111,12 @@ export default function page() {
               </div>
 
               <Button
-                // disabled={isPendingLogin}
+                disabled={isPendingLogin}
                 type="submit"
                 className="w-full text-base font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl h-12"
               >
                 Sign In
-                {/* {isPendingLogin && <Loading />} */}
+                {isPendingLogin && <Loading />}
               </Button>
 
               <div className="flex justify-center items-center gap-4 mt-4">
@@ -125,13 +126,26 @@ export default function page() {
               </div>
 
               <div className="flex justify-center items-center gap-4 mt-2">
-                <Button variant="outline" className="rounded-xl h-12 w-full max-w-[240px]">
-                  <Image src="/svg/google.svg" alt="Google" width={24} height={24} />
-                  Sign in with Google
+                <Button
+                  variant="outline"
+                  className="rounded-xl text-wrap h-12 text-sm w-full max-w-[150px] md:max-w-[240px]"
+                >
+                  <div className="relative size-6 shrink-0">
+                    <Image src="/svg/google.svg" alt="Google" fill objectFit="cover" />
+                  </div>
+                  <p className="flex gap-1">
+                    <span className="md:block hidden">Sign in with</span>
+                    Google
+                  </p>
                 </Button>
-                <Button variant="outline" className="rounded-xl h-12 w-full max-w-[240px]">
-                  <Image src="/svg/facebook.svg" alt="Facebook" width={24} height={24} />
-                  Sign in with Facebook
+                <Button variant="outline" className="rounded-xl h-12 text-sm w-full max-w-[150px] md:max-w-[240px]">
+                  <div className="relative size-6 shrink-0">
+                    <Image src="/svg/facebook.svg" alt="Facebook" fill objectFit="cover" />
+                  </div>
+                  <p className="flex gap-1">
+                    <span className="md:block hidden">Sign in with</span>
+                    Facebook
+                  </p>
                 </Button>
               </div>
 

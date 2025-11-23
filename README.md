@@ -1,8 +1,8 @@
-Dưới đây là phiên bản **README.md** được viết lại hoàn toàn phù hợp cho dự án **Chatbox Du Lịch Việt Nam** (Travel Assistant Chatbot), thay thế nội dung cũ của dự án e-commerce 👇
+Dưới đây là phiên bản **README.md** được viết lại hoàn toàn phù hợp cho dự án **ChatBot Du Lịch Việt Nam** (Travel Assistant Chatbot), thay thế nội dung cũ của dự án e-commerce 👇
 
 ---
 
-# 🧭 Travel-Tourism Chatbox
+# 🧭 Travel-Tourism ChatBot
 
 Ứng dụng **Trợ lý ảo du lịch Việt Nam** sử dụng công nghệ **AI Agent + RAG (Retrieval-Augmented Generation)** giúp người dùng **lên kế hoạch du lịch thông minh**, **tra cứu địa điểm**, và **tư vấn hành trình cá nhân hóa** cho 3 thành phố lớn:
 🇻🇳 **TP. Hồ Chí Minh – Đà Nẵng – Hà Nội**
@@ -11,7 +11,7 @@ Dưới đây là phiên bản **README.md** được viết lại hoàn toàn p
 
 ## 🚀 Giới thiệu
 
-Dự án xây dựng một **AI Chatbox** có khả năng:
+Dự án xây dựng một **AI ChatBot** có khả năng:
 
 - Hiểu câu hỏi người dùng về **ẩm thực, địa điểm, khách sạn, lễ hội, phương tiện di chuyển...**
 - Lấy dữ liệu từ **cơ sở tri thức du lịch Việt Nam** (PDF, website, tài liệu hướng dẫn)
@@ -72,7 +72,7 @@ Dự án xây dựng một **AI Chatbox** có khả năng:
 ## 🏗️ Cấu trúc thư mục
 
 ```
-📦 travel-chatbox
+📦 travel-ChatBot
 ├── app/                  # Next.js App Router
 │   ├── chat/             # Trang chat chính
 │   ├── plan/             # Trang lịch trình
@@ -94,8 +94,8 @@ Dự án xây dựng một **AI Chatbox** có khả năng:
 ### 1️⃣ Clone repo
 
 ```bash
-git clone https://github.com/your-username/travel-chatbox.git
-cd travel-chatbox
+git clone https://github.com/your-username/travel-ChatBot.git
+cd travel-ChatBot
 ```
 
 ### 2️⃣ Cài dependencies

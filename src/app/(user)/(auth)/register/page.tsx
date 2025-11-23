@@ -8,10 +8,13 @@ import { useForm } from 'react-hook-form'
 import { LuEye, LuEyeOff } from 'react-icons/lu'
 import z from 'zod'
 
+import Loading from '@/components/main/loading'
 import { Button } from '@/components/ui/button'
 import { FloatingInput, FloatingLabel } from '@/components/ui/floating-label-input'
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form'
+import { useAuth } from '@/hooks/useAuth'
 import { authSchema } from '@/schemas/auth.schema'
+import { Signup } from '@/types/auth.type'
 
 export default function page() {
   const form = useForm<z.infer<typeof authSchema.register>>({
@@ -26,10 +29,15 @@ export default function page() {
 
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
+  const { mutate: signupMutate, isPending } = useAuth().signup
 
   const handleRegister = (data: z.infer<typeof authSchema.register>) => {
-    console.log('Register:', data)
-    // registerMutate(data)
+    const payload: Signup = {
+      fullName: data.fullName,
+      email: data.email,
+      password: data.password,
+    }
+    signupMutate(payload)
   }
 
   return (
@@ -171,10 +179,12 @@ export default function page() {
               />
 
               <Button
+                disabled={isPending}
                 type="submit"
                 className="w-full text-base font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl h-12"
               >
                 Create Account
+                {isPending && <Loading className="text-white" />}
               </Button>
 
               <p className="text-center text-sm mt-6 text-gray-500">

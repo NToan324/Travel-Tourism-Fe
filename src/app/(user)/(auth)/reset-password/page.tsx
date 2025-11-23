@@ -5,17 +5,17 @@ import { notFound } from 'next/navigation'
 import ShoppingCardLoader from '@public/lotties/Shopping Cart Loader.json'
 import Lottie from 'lottie-react'
 
-// import ResetPassword from '@/features/auth/resetPassword'
+import ResetPassword from '@/app/(user)/(auth)/reset-password/components/ResetPassword'
 
 export default function page() {
-  const [userId, setUserId] = useState<string | null>(null)
+  const [resetToken, setResetToken] = useState<string | null>(null)
 
   useEffect(() => {
-    const id = localStorage.getItem('forgotPasswordUserId') || ''
-    setUserId(id)
+    const id = sessionStorage.getItem('resetToken') || ''
+    setResetToken(id)
   }, [])
 
-  if (userId === null) {
+  if (resetToken === null) {
     return (
       <div className="w-full relative flex justify-center flex-col items-center col-span-2 lg:col-span-3 h-screen">
         <Lottie animationData={ShoppingCardLoader} loop={true} />
@@ -23,9 +23,9 @@ export default function page() {
     )
   }
 
-  if (userId === '') {
+  if (resetToken === '') {
     notFound()
   }
 
-  // return <ResetPassword userId={userId} />
+  return <ResetPassword resetToken={resetToken} />
 }

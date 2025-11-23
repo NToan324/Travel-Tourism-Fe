@@ -11,9 +11,13 @@ export function middleware(req: NextRequest) {
     return NextResponse.redirect(new URL('/signin', req.url))
   }
 
+  if (!accessToken && req.nextUrl.pathname.startsWith('/plan')) {
+    return NextResponse.redirect(new URL('/signin', req.url))
+  }
+
   return NextResponse.next()
 }
 
 export const config = {
-  matcher: ['/signin', '/signup', '/admin/:path*'],
+  matcher: ['/signin', '/signup', '/admin/:path*', '/plan/:path*'],
 }

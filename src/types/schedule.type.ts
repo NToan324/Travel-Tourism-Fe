@@ -1,0 +1,56 @@
+import { PLACE } from '@/constant'
+
+export interface SchedulePayload {
+  trip_id: string
+  location: string
+  duration_days: number
+  start_date: string
+  end_date: string
+  weather_summary?: WeatherSummary
+  itinerary: Itinerary[]
+  accommodation: Accommodation
+  tips?: string[]
+  trip_cover_image?: string
+}
+
+export interface ScheduleResponse {
+  _id: string
+  user_id: string
+  trip_id: string
+  location: string
+  duration_days: number
+  start_date: string
+  end_date: string
+  weather_summary: WeatherSummary
+  itinerary: Itinerary[]
+  accommodation: Accommodation
+  tips: string[]
+  created_at: string
+  trip_cover_image?: string
+}
+
+export interface WeatherSummary {
+  avg_temp: number
+  condition: string
+  notes?: string
+}
+
+export interface Itinerary {
+  day: number
+  title: string
+  activities: Activity[]
+}
+
+export interface Activity {
+  time_start: string
+  time_end: string
+  description: string
+  type: PLACE
+}
+
+export interface Accommodation {
+  name: string
+  address: string
+  price_range: string
+  notes?: string
+}

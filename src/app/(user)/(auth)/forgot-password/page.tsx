@@ -8,10 +8,11 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import z from 'zod'
 
-import Loading from '@/components/loading'
+import Loading from '@/components/main/loading'
 import { Button } from '@/components/ui/button'
 import { FloatingInput, FloatingLabel } from '@/components/ui/floating-label-input'
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form'
+import { useAuth } from '@/hooks/useAuth'
 import { authSchema } from '@/schemas/auth.schema'
 
 export default function page() {
@@ -22,11 +23,15 @@ export default function page() {
     },
   })
 
-  const handleSubmit = (data: z.infer<typeof authSchema.forgotPassword>) => {}
+  const { mutate, isPending } = useAuth().forgotPassword
+
+  const handleSubmit = (data: z.infer<typeof authSchema.forgotPassword>) => {
+    mutate(data.email)
+  }
+
   return (
     <main>
-      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] gap-10 w-full px-7 pb-4 lg:px-[120px] lg:pb-20 pt-12">
-        <h1 className="text-3xl font-bold">Compx</h1>
+      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-100px)] gap-10 w-full px-7 pb-4 lg:px-[120px] lg:pb-20 pt-12">
         <div className="flex flex-col gap-3 justify-between items-center">
           <p className="text-2xl font-bold text-center">Reset your password</p>
           <p className="text-sm text-black/60 text-center">
@@ -61,12 +66,12 @@ export default function page() {
               )}
             />
             <Button
-              // disabled={isPending}
+              disabled={isPending}
               type="submit"
-              className="w-full text-base font-medium text-white bg-violet-primary hover:bg-violet-primary/90 rounded-2xl h-12"
+              className="w-full text-base font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl h-12"
             >
               Send Code
-              {/* {isPending && <Loading />} */}
+              {isPending && <Loading />}
             </Button>
           </form>
         </Form>

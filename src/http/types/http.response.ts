@@ -6,10 +6,7 @@ export interface IHttpResponseDto<T> {
 
 export interface IHttpErrorResponseDto {
   success: boolean
-  error: {
-    message: string
-    statusCode: number
-  }
+  message: string
 }
 
 export interface DeleteByIdDTO {

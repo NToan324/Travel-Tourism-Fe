@@ -2,18 +2,15 @@ import z from 'zod'
 
 export const authSchema = {
   login: z.object({
-    email: z.string().min(1, 'Email is required').email('Invalid email format'),
+    email: z.string().min(1, 'Email must be provided').email('Invalid email format'),
     password: z.string().min(6, 'Password must be at least 6 characters'),
   }),
 
   register: z
     .object({
       fullName: z.string().min(3, 'Full name must be at least 3 characters'),
-
       email: z.string().min(1, 'Email is required').email('Invalid email format'),
-
       password: z.string().min(6, 'Password must be at least 6 characters'),
-
       confirmPassword: z.string().min(6, 'Confirm password is required'),
     })
     .refine((data) => data.password === data.confirmPassword, {

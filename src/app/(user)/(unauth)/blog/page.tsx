@@ -1,78 +1,75 @@
-import React from 'react'
-import Image from 'next/image'
+'use client'
 
+import React, { useEffect } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+
+import HeroExplore from '@/app/(user)/(unauth)/blog/components/HeroExplore'
 import HighlightedPost from '@/app/(user)/(unauth)/blog/components/highlightedPost'
-import { Button } from '@/components/ui/button'
+import PaginationCustom from '@/components/main/paginationCustom'
+import HeroExploreSkeleton from '@/components/skeleton/HeroExploreSkeleton'
+import HighlightedPostSkeleton from '@/components/skeleton/HighlightedPostSkeleton'
+import { useGetPlaces } from '@/hooks/usePlace'
+import { usePlaceStore } from '@/stores/place.store'
 
 export default function page() {
+  const route = useRouter()
+  const searchParams = useSearchParams()
+
+  const { data: places, isLoading } = useGetPlaces()
+  const setCityId = usePlaceStore((state) => state.setCityId)
+  const setCurrentPage = usePlaceStore((state) => state.setCurrentPage)
+
+  const currentPage = usePlaceStore((state) => state.currentPage)
+  const limit = usePlaceStore((state) => state.limit)
+
+  useEffect(() => {
+    setCityId('')
+    setCurrentPage(Number(searchParams.get('page')) || 1)
+  }, [])
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page)
+    route.replace(`/blog?page=${page}&limit=${limit}`, { scroll: false })
+
+    const element = document.getElementById('my-card')
+    if (element) {
+      const y = element.getBoundingClientRect().top + window.pageYOffset
+      window.scrollTo({ top: y, behavior: 'smooth' })
+      return
+    }
+  }
+
   return (
     <div className="overflow-x-hidden">
-      <div
-        style={{
-          backgroundImage: 'url(/images/backdrop-nature.jpg)',
-          backgroundSize: 'cover',
-        }}
-        className="relative min-h-screen text-center flex justify-start bg-white gap-16 items-center flex-col"
+      <section className="relative min-h-screen text-start flex justify-center w-full gap-16 items-center flex-col">
+        {isLoading ? <HeroExploreSkeleton /> : <HeroExplore data={places?.data.docs || []} />}
+      </section>
+      <section
+        id="my-card"
+        className="min-h-screen flex flex-col justify-between items-center py-20 px-10 gap-6 bg-white"
       >
-        <div className="flex relative flex-col justify-start mt-[140px] items-start gap-4">
-          <h1 className="font-bold text-center text-[200px] text-white uppercase bg-clip-text">
-            <span className="relative z-20">N</span>
-            <span className="outline-text">a</span>tu<span className="outline-text z-20 relative">r</span>e
-          </h1>
-          <div className="flex flex-col justify-start items-center w-full gap-4 absolute -bottom-14">
-            <Button className="bg-white rounded-full z-20 shadow-black shadow-2xl hover:bg-white/90 font-[550] px-8 h-12 text-black">
-              Explore More
-            </Button>
-          </div>
+        <div className="flex flex-col justify-center items-center gap-2">
+          <p className="italic text-sm font-[550]">Plan your adventure</p>
+          <h3 className="uppercase text-[clamp(1.5rem,2vw,2.25rem)] font-bold text-center">
+            TRAVEL ESSENTIAL <span className="text-blue-800">TIPS</span>
+          </h3>
         </div>
-        {/* <div className="absolute inset-0 h-[200px] bg-gradient-to-b from-black/70 z-10 to-transparent"></div> */}
-        <div className="w-full h-full absolute -bottom-0 left-0">
-          <Image
-            src="/images/young-happy-person.png"
-            alt="Young Happy Person"
-            fill
-            objectFit="cover"
-            className="absolute"
-          />
+
+        <div className="flex flex-col justify-start items-center gap-2 md:px-[80px] lg:px-[180px] mt-10">
+          {isLoading
+            ? Array.from({ length: 10 }).map((_, index) => (
+                <HighlightedPostSkeleton key={index} isOdd={index % 2 !== 0} />
+              ))
+            : places?.data.docs.map((place, index) => {
+                return <HighlightedPost key={place._id} {...place} isOdd={index % 2 !== 0} />
+              })}
         </div>
-        <Image
-          src="/svg/cloudy.svg"
-          alt="Cloudy"
-          width={450}
-          height={400}
-          objectFit="cover"
-          className="absolute -bottom-10 left-0 opacity-60 cloudy-animation"
+        <PaginationCustom
+          currentPage={currentPage}
+          totalPages={places?.data.pagination.totalPages || 1}
+          onPageChange={(page) => handlePageChange(page)}
         />
-        <Image
-          src="/svg/cloudy.svg"
-          alt="Cloudy"
-          width={500}
-          height={400}
-          objectFit="cover"
-          className="absolute top-[140px] right-[100px] rotate-180 cloudy-animation"
-        />
-        <Image
-          src="/svg/cloudy_2.svg"
-          alt="Cloudy"
-          width={500}
-          height={400}
-          objectFit="cover"
-          className="absolute top-0 left-0 rotate-180 cloudy-animation"
-        />
-        <div className="w-full h-15 absolute top-0">
-          <Image
-            src="/images/ink.png"
-            alt="Cloudy"
-            fill
-            objectFit="cover"
-            className="absolute inset-0 -scale-100 scale-x-150"
-          />
-        </div>
-        <div className="w-full h-15 absolute bottom-0">
-          <Image src="/images/ink.png" alt="Cloudy" fill objectFit="cover" className="absolute inset-0 scale-x-150" />
-        </div>
-      </div>
-      <HighlightedPost />
+      </section>
     </div>
   )
 }

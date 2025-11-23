@@ -5,13 +5,13 @@ import { notFound } from 'next/navigation'
 import ShoppingCardLoader from '@public/lotties/Shopping Cart Loader.json'
 import Lottie from 'lottie-react'
 
-import VerifyCode from '@/features/auth/verifyCode'
+import VerifyCode from '@/app/(user)/(auth)/verify-code/components/VerifyCode'
 
 export default function page() {
   const [userId, setUserId] = useState<string | null>(null)
 
   useEffect(() => {
-    const id = localStorage.getItem('forgotPasswordUserId') || ''
+    const id = sessionStorage.getItem('forgotPasswordUserId') || ''
     setUserId(id)
   }, [])
 

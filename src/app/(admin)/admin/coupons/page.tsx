@@ -6,9 +6,9 @@ import { DialogCreateCoupon } from '@admin/admin/coupons/components/dialogCreate
 import UpdateCoupon from '@admin/admin/coupons/components/updateCoupon'
 import { HiOutlineTrash } from 'react-icons/hi'
 
-import DialogDelete from '@/components/dialogDelete'
-import Loading from '@/components/loading'
-import PaginationCustom from '@/components/paginationCustom'
+import DialogDelete from '@/components/main/dialogDelete'
+import Loading from '@/components/main/loading'
+import PaginationCustom from '@/components/main/paginationCustom'
 import HeaderTitleAdmin from '@/components/ui/headerTitleAdmin'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import useCoupon from '@/hooks/useCoupon'

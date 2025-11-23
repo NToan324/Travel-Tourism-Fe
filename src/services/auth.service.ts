@@ -1,0 +1,69 @@
+import { httpClient as axios } from '@/http/index'
+import { ApiResponse } from '@/http/types/http.response'
+import {
+  ChangePassword,
+  ForgotPasswordResponse,
+  ResetPassword,
+  Signin,
+  SigninResponse,
+  Signup,
+  User,
+  VerifyCode,
+} from '@/types/auth.type'
+
+class AuthService {
+  getMeById = async () => {
+    const response = await axios.get<ApiResponse<User>>(`/auth/me`)
+    return response.data
+  }
+
+  signup = async (payload: Signup) => {
+    const response = await axios.post<ApiResponse<Signup>>('/auth/signup', payload)
+    return response.data
+  }
+
+  signin = async (payload: Signin) => {
+    const response = await axios.post<ApiResponse<SigninResponse>>('/auth/login', payload, {
+      skipAuth: true,
+    })
+    return response.data
+  }
+
+  changePassword = async (payload: ChangePassword) => {
+    const response = await axios.put<ApiResponse<null>>('/user/change-password', payload)
+    return response.data
+  }
+
+  forgotPassword = async (email: string) => {
+    const response = await axios.post<ApiResponse<ForgotPasswordResponse>>(
+      '/auth/forgot-password',
+      { email },
+      { skipAuth: true }
+    )
+    return response.data
+  }
+
+  resendOtp = async (userId: string) => {
+    const response = await axios.post<ApiResponse<ForgotPasswordResponse>>(
+      '/auth/resend-otp',
+      { userId },
+      { skipAuth: true }
+    )
+    return response.data
+  }
+
+  verifyOtp = async (payload: VerifyCode) => {
+    const response = await axios.post<ApiResponse<{ resetToken: string }>>('/auth/verify-otp', payload, {
+      skipAuth: true,
+    })
+    return response.data
+  }
+
+  resetPassword = async (payload: ResetPassword) => {
+    const response = await axios.post<ApiResponse<null>>('/auth/reset-password', payload, { skipAuth: true })
+    return response.data
+  }
+}
+
+const authService = new AuthService()
+export default authService

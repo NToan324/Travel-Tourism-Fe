@@ -1,6 +1,6 @@
 import React from 'react'
 
-import Sidebar from '@/components/sidebar'
+import Sidebar from '@/components/main/sidebar'
 import { CommonLayoutProps } from '@/types/common.type'
 
 export const AdminLayout = ({ children }: CommonLayoutProps) => {

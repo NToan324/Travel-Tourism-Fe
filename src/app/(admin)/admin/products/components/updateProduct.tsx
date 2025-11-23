@@ -3,7 +3,6 @@
 import { useCallback, useState } from 'react'
 import Image from 'next/image'
 import { DialogCreateProductVariant } from '@admin/admin/products/components/dialogCreateProductVariant'
-import { toastError } from '@components/toastify'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useDropzone } from 'react-dropzone'
 import { useForm } from 'react-hook-form'
@@ -13,9 +12,10 @@ import { MdOutlineCloudUpload } from 'react-icons/md'
 import { NumericFormat } from 'react-number-format'
 import z from 'zod'
 
-import { Combobox } from '@/components/comboBox'
-import DialogDelete from '@/components/dialogDelete'
-import Loading from '@/components/loading'
+import { Combobox } from '@/components/main/comboBox'
+import DialogDelete from '@/components/main/dialogDelete'
+import Loading from '@/components/main/loading'
+import { toastError } from '@/components/main/toastify'
 import { Button } from '@/components/ui/button'
 import { FloatingInput, FloatingLabel } from '@/components/ui/floating-label-input'
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@/components/ui/form'
@@ -390,7 +390,7 @@ export default function UpdateProduct(props: UpdateProductProps) {
           ) : (
             productVariants &&
             productVariants.data.data.length > 0 &&
-            productVariants.data.data.map((productVariant) => {
+            productVariants.data.data.map((productVariant: ProductVariant) => {
               return (
                 <div className="w-full col-span-2 grid-cols-2 grid gap-4" key={productVariant._id}>
                   <div className="col-span-2">

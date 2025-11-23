@@ -421,3 +421,21 @@ h1 {
   -webkit-text-stroke: white 1px;
   color: transparent;
 }
+
+.markdown-table table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 16px;
+  border: 1px solid #ddd;
+}
+
+.markdown-table th,
+.markdown-table td {
+  border: 1px solid #ddd;
+  padding: 12px 14px;
+}
+
+.markdown-table th {
+  background: #f8f8f8;
+  font-weight: 600;
+}

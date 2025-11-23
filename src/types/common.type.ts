@@ -1,9 +1,32 @@
 import React from 'react'
 
-import { INTERVAL } from '@/constant'
-
 export interface CommonLayoutProps {
   children: React.ReactNode
+}
+
+export interface PaginationParams {
+  page: number
+  limit: number
+}
+
+export interface PaginatedResponse<T> {
+  docs: T[]
+  pagination: Pagination
+}
+
+export interface Pagination {
+  totalDocs: number
+  limit: number
+  page: number
+  totalPages: number
+  nextPage?: number
+}
+
+export interface Session {
+  title: string
+  content: string
+  images: string[]
+  _id: string
 }
 
 export interface Image {
@@ -33,5 +56,6 @@ export interface SearchParams {
   sort_name?: 'asc' | 'desc'
   from_date?: string
   to_date?: string
-  interval?: INTERVAL
+  cityId?: string
+  search?: string
 }
