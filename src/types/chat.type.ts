@@ -1,4 +1,4 @@
-import { MESSAGE_ROLE } from '@/constant'
+import { MESSAGE_ROLE, RESPONSE_TYPE } from '@/constant'
 
 export interface AskQuestion {
   session_id: string
@@ -67,6 +67,7 @@ export interface Message {
   role: MESSAGE_ROLE
   content: string
   timestamp: string
+  responseType?: RESPONSE_TYPE
   data?: ScheduleData
 }
 

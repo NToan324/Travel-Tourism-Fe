@@ -1,82 +1,57 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
-import { CiDiscount1 } from 'react-icons/ci'
-import { FiPackage } from 'react-icons/fi'
-import { HiOutlineInbox } from 'react-icons/hi2'
-import { LuLayoutDashboard, LuUserRoundCog } from 'react-icons/lu'
-import { PiLaptop } from 'react-icons/pi'
-import { TbBrandAmigo } from 'react-icons/tb'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { BsFileEarmarkText } from 'react-icons/bs'
+import { FaUserShield } from 'react-icons/fa'
+import { FiHome } from 'react-icons/fi'
+import { TbDatabaseShare } from 'react-icons/tb'
+
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { cn } from '@/lib/utils'
+
+const menu = [
+  { icon: <FiHome size={26} />, key: 'Tổng quan', href: '/admin/dashboard' },
+  { icon: <BsFileEarmarkText size={26} />, key: 'Tài liệu', href: '/admin/documents' },
+  { icon: <TbDatabaseShare size={26} />, key: 'Dữ liệu RAG', href: '/admin/rag-data' },
+  { icon: <FaUserShield size={26} />, key: 'Phân quyền', href: '/admin/permission' },
+]
 
 export default function Sidebar() {
-  const router = useRouter()
-  const location = usePathname()
-
-  const [activeItem, setActiveItem] = useState<string | null>(null)
-  const menuItems = [
-    {
-      href: '/admin/dashboard',
-      icon: <LuLayoutDashboard size={35} strokeWidth={1.5} />,
-      title: 'Dashboard',
-    },
-    {
-      href: '/admin/products?page=1&limit=10',
-      icon: <PiLaptop size={35} />,
-      title: 'Products',
-    },
-    {
-      href: '/admin/brands?page=1&limit=10',
-      icon: <TbBrandAmigo size={35} strokeWidth={1.5} />,
-      title: 'Brands',
-    },
-    {
-      href: '/admin/categories?page=1&limit=10',
-      icon: <HiOutlineInbox size={35} />,
-      title: 'Categories',
-    },
-    {
-      href: '/admin/users?page=1&limit=10',
-      icon: <LuUserRoundCog size={35} strokeWidth={1.5} />,
-      title: 'Users',
-    },
-    {
-      href: '/admin/orders?page=1&limit=10',
-      icon: <FiPackage size={35} strokeWidth={1.5} />,
-      title: 'Orders',
-    },
-    {
-      href: '/admin/coupons?page=1&limit=10',
-      icon: <CiDiscount1 size={35} strokeWidth={0.5} />,
-      title: 'Coupons',
-    },
-  ]
+  const pathname = usePathname()
+  const [active, setActive] = useState('dashboard')
 
   useEffect(() => {
-    if (location === '/admin') {
-      setActiveItem('/admin/dashboard')
-      return
+    const current = menu.find((item) => pathname.startsWith(item.href))
+    if (current) {
+      setActive(current.key)
     }
-    setActiveItem(location)
-  }, [location])
+  }, [pathname])
 
   return (
-    <div className="w-full fixed max-w-[100px] h-screen flex flex-col justify-center items-center gap-15 border-r border-black/25">
-      {menuItems.map((item) => {
-        const isActive = item.href.includes(activeItem!)
-        return (
-          <div
-            key={item.href}
-            className={`${isActive ? 'text-black' : 'text-black/30 hover:text-black'} cursor-pointer transition-all duration-500`}
-            onClick={() => {
-              setActiveItem(item.href)
-              router.push(item.href)
-            }}
-          >
-            {item.icon}
-          </div>
-        )
-      })}
-    </div>
+    <aside className="min-h-[calc(100vh-32px)] w-[90px] bg-blue-admin-primary text-white flex flex-col items-center py-4 gap-6 rounded-3xl fixed shadow-xl z-10">
+      {menu.map((item) => (
+        <Tooltip key={item.key}>
+          <TooltipTrigger asChild>
+            <Link
+              href={item.href}
+              onClick={() => setActive(item.key)}
+              className={cn(
+                'cursor-pointer w-[60px] h-[60px] flex items-center justify-center rounded-2xl transition-all duration-300',
+                active === item.key
+                  ? 'bg-white text-blue-admin-primary shadow-md'
+                  : 'bg-blue-admin-primary/80 text-white hover:bg-blue-admin-primary/90'
+              )}
+            >
+              {item.icon}
+            </Link>
+          </TooltipTrigger>
+          <TooltipContent side="right">
+            <p>{item.key}</p>
+          </TooltipContent>
+        </Tooltip>
+      ))}
+    </aside>
   )
 }

@@ -4,6 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --color-blue-admin-primary: #0046ff;
   --color-blue-primary: #0285ff;
   --color-blue-secondary: #738fbd;
   --color-blue-tertiary: #1f3c88;
@@ -79,6 +80,7 @@
 
 @theme inline {
   /* Custom color */
+  --color-blue-admin-primary: var(--color-blue-admin-primary);
   --color-blue-primary: var(--color-blue-primary);
   --color-blue-secondary: var(--color-blue-secondary);
   --color-blue-tertiary: var(--color-blue-tertiary);

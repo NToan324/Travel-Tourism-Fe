@@ -5,9 +5,9 @@ import { CommonLayoutProps } from '@/types/common.type'
 
 export const AdminLayout = ({ children }: CommonLayoutProps) => {
   return (
-    <div className="flex w-full bg-gradient-to-b from-blue-sky via-blue-sky to-white">
+    <div className="flex w-full px-8 py-4">
       <Sidebar />
-      <main className="w-full ml-[100px] p-16">{children}</main>
+      <main className="flex-1 bg-white min-h-screen ml-[120px]">{children}</main>
     </div>
   )
 }

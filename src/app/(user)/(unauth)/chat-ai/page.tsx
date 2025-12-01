@@ -10,7 +10,7 @@ import ChatMessages from '@/app/(user)/(unauth)/chat-ai/components/ChatMessages'
 import EmptyState from '@/app/(user)/(unauth)/chat-ai/components/EmptyState'
 import Sidebar from '@/app/(user)/(unauth)/chat-ai/components/Sidebar'
 import { toastError } from '@/components/main/toastify'
-import { MESSAGE_ROLE } from '@/constant'
+import { MESSAGE_ROLE, RESPONSE_TYPE } from '@/constant'
 import { useAskQuestion, useCreateSchedule, useGetChatBySessionId, useInfinteGetChatHistory } from '@/hooks/useChat'
 import { useAuthStore } from '@/stores/auth.store'
 import { ChatHistory, Message, ScheduleData } from '@/types/chat.type'
@@ -73,8 +73,9 @@ export default function AIChatPage() {
     // Add loading message
     const loadingMsg: Message = {
       role: MESSAGE_ROLE.AI,
-      content: 'Đang tìm kiếm thông tin...',
+      content: 'Bạn chờ xíu nha, tôi đang tìm kiếm thông tin cho bạn đây!',
       timestamp: new Date().toISOString(),
+      responseType: RESPONSE_TYPE.LOADING,
     }
 
     const sessionWithLoading = {

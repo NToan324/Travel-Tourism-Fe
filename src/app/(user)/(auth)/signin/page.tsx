@@ -4,11 +4,13 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useGoogleLogin } from '@react-oauth/google'
 import { useForm } from 'react-hook-form'
 import { LuEye, LuEyeOff } from 'react-icons/lu'
 import z from 'zod'
 
 import Loading from '@/components/main/loading'
+import { toastError } from '@/components/main/toastify'
 import { Button } from '@/components/ui/button'
 import { FloatingInput, FloatingLabel } from '@/components/ui/floating-label-input'
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form'
@@ -26,6 +28,12 @@ export default function page() {
 
   const [showPassword, setShowPassword] = useState(false)
   const { mutate: loginMutate, isPending: isPendingLogin } = useAuth().signin
+  const { mutate: signinWithGoogleMutate } = useAuth().signinWithGoogle
+
+  const loginWithGoogle = useGoogleLogin({
+    onSuccess: (tokenResponse) => signinWithGoogleMutate(tokenResponse.access_token),
+    onError: () => toastError('Đăng nhập Google thất bại!'),
+  })
 
   const handleLogin = (data: z.infer<typeof authSchema.login>) => {
     loginMutate(data)
@@ -127,8 +135,10 @@ export default function page() {
 
               <div className="flex justify-center items-center gap-4 mt-2">
                 <Button
+                  type="button"
                   variant="outline"
                   className="rounded-xl text-wrap h-12 text-sm w-full max-w-[150px] md:max-w-[240px]"
+                  onClick={() => loginWithGoogle()}
                 >
                   <div className="relative size-6 shrink-0">
                     <Image src="/svg/google.svg" alt="Google" fill objectFit="cover" />
@@ -138,7 +148,11 @@ export default function page() {
                     Google
                   </p>
                 </Button>
-                <Button variant="outline" className="rounded-xl h-12 text-sm w-full max-w-[150px] md:max-w-[240px]">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="rounded-xl h-12 text-sm w-full max-w-[150px] md:max-w-[240px]"
+                >
                   <div className="relative size-6 shrink-0">
                     <Image src="/svg/facebook.svg" alt="Facebook" fill objectFit="cover" />
                   </div>

@@ -2,12 +2,14 @@
 
 import { useEffect } from 'react'
 import Image from 'next/image'
+import loadingAnimation from '@public/lotties/Loading-Spinner-Dots.json'
+import Lottie from 'lottie-react'
 
 import Preview from '@/components/main/Preview'
-import { MESSAGE_ROLE } from '@/constant'
-import ReactMarkdownTemplate from '@/reactMarkdown'
+import { MESSAGE_ROLE, RESPONSE_TYPE } from '@/constant'
 import { Message } from '@/types/chat.type'
 import { formatDateRelative } from '@/utils/helpers'
+import ReactMarkdownTemplate from '@/utils/reactMarkdown'
 
 interface ChatMessagesProps {
   messages: Message[]
@@ -25,8 +27,6 @@ export default function ChatMessages({ messages }: ChatMessagesProps) {
     }
   }, [messages])
 
-  console.log('Rendering ChatMessages with messages:', messages)
-
   return (
     <div
       id="chat-session"
@@ -36,13 +36,22 @@ export default function ChatMessages({ messages }: ChatMessagesProps) {
         <div key={i} className={`flex ${msg.role === MESSAGE_ROLE.HUMAN ? 'justify-end' : 'justify-start w-full'}`}>
           <div>
             <div
-              className={`px-4 md:py-2 py-1 rounded-2xl text-xs md:text-sm overflow-x-hidden ${
+              className={`px-4 md:py-2 py-1 rounded-2xl text-xs md:text-sm overflow-auto ${
                 msg.role === MESSAGE_ROLE.HUMAN
                   ? 'mr-12 md:mr-14 bg-blue-600 max-w-md text-white rounded-br-none'
                   : 'ml-12 md:ml-14 bg-white border rounded-bl-none max-w-2/3 md:min-w-[300px]'
               }`}
             >
-              <ReactMarkdownTemplate content={msg.content} />
+              <div
+                className={`${msg.responseType === RESPONSE_TYPE.LOADING ? 'pb-4' : ''} flex flex-col items-start relative`}
+              >
+                <ReactMarkdownTemplate content={msg.content} />
+                {msg.responseType === RESPONSE_TYPE.LOADING && (
+                  <div className="size-20 absolute -left-6 top-5">
+                    <Lottie animationData={loadingAnimation} color="#3BB2B8" />
+                  </div>
+                )}
+              </div>
               {msg?.data && <Preview data={msg.data} />}
             </div>
             <div

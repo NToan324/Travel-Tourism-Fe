@@ -22,6 +22,11 @@ class AuthService {
     return response.data
   }
 
+  signinWithGoogle = async (token: string) => {
+    const response = await axios.post<ApiResponse<SigninResponse>>('/auth/google-login', { token }, { skipAuth: true })
+    return response.data
+  }
+
   signin = async (payload: Signin) => {
     const response = await axios.post<ApiResponse<SigninResponse>>('/auth/login', payload, {
       skipAuth: true,

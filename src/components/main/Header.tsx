@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { CgMenu } from 'react-icons/cg'
 import { FiBookOpen, FiHome, FiMap, FiMessageCircle } from 'react-icons/fi'
 import { IoClose } from 'react-icons/io5'
@@ -16,14 +16,15 @@ export default function Header() {
   const user = useAuthStore((state) => state.user)
   const logout = useAuthStore((state) => state.logout)
   const [openSidebar, setOpenSidebar] = useState(false)
+  const router = useRouter()
 
   const toggleSidebar = () => setOpenSidebar(!openSidebar)
 
   const menuItems = [
-    { name: 'Home', href: '/home', icon: <FiHome /> },
-    { name: 'Plan', href: '/plan', icon: <FiMap />, isAuth: true },
-    { name: 'ChatBot', href: '/chat-ai', icon: <FiMessageCircle /> },
-    { name: 'Blog', href: '/blog?page=1&limit=10', icon: <FiBookOpen /> },
+    { name: 'Trang chủ', href: '/home', icon: <FiHome /> },
+    { name: 'Kế hoạch', href: '/plan', icon: <FiMap />, isAuth: true },
+    { name: 'Trợ lý du lịch', href: '/chat-ai', icon: <FiMessageCircle /> },
+    { name: 'Bài viết', href: '/blog?page=1&limit=10', icon: <FiBookOpen /> },
   ]
 
   return (
@@ -56,8 +57,13 @@ export default function Header() {
             <div className="relative hidden md:flex items-center gap-3">
               <p className="font-medium">Xin chào, {user.fullName.split(' ').slice(-1)[0]}</p>
               <div className="relative group">
-                <div className="w-12 h-12 rounded-full overflow-hidden cursor-pointer">
-                  <Image src="https://avatar.iran.liara.run/public" alt="avatar" fill className="object-cover" />
+                <div className="w-12 h-12 rounded-full relative overflow-hidden cursor-pointer">
+                  <Image
+                    src={user.avatar || 'https://avatar.iran.liara.run/public'}
+                    alt="avatar"
+                    fill
+                    className="object-cover absolute"
+                  />
                 </div>
                 <div
                   className="
@@ -122,8 +128,17 @@ export default function Header() {
 
         {user && (
           <div className="flex items-center gap-4 mb-6">
-            <div className="relative w-12 h-12 rounded-full overflow-hidden">
-              <Image src="https://avatar.iran.liara.run/public" alt="avatar" fill className="object-cover" />
+            <div className="relative w-12 h-12 rounded-full overflow-hidden group">
+              <Image
+                src={user.avatar || 'https://avatar.iran.liara.run/public'}
+                alt="avatar"
+                fill
+                className="object-cover cursor-pointer group-hover:scale-105 transition-transform duration-200"
+                onClick={() => {
+                  router.push('/profile')
+                  setOpenSidebar(!openSidebar)
+                }}
+              />
             </div>
             <div>
               <p className="font-semibold text-lg">{user.fullName.split(' ').slice(-1)[0]}</p>

@@ -17,3 +17,9 @@ export enum PLACE {
   TIPS = 'Tips',
   TRANSPORT = 'Transport',
 }
+
+export enum RESPONSE_TYPE {
+  LOADING = 'loading',
+  ERROR = 'error',
+  SUCCESS = 'success',
+}

@@ -21,6 +21,39 @@ export function useAuth() {
     enabled: !!accessToken,
   })
 
+  const signinWithGoogle = useMutation({
+    mutationKey: ['signinWithGoogle'],
+    mutationFn: (token: string) => authService.signinWithGoogle(token),
+    onSuccess: async (response) => {
+      if (response.data) {
+        const { accessToken, refreshToken, user } = response.data
+
+        authStore.storeAccessTokenCookie(accessToken)
+        authStore.storeRefreshTokenCookie(refreshToken)
+        authStore.setUser(user)
+
+        queryClient.invalidateQueries({ queryKey: ['profile'] })
+
+        const role = jwtDecode<{ role: string }>(accessToken).role
+        if (role === ROLE.ADMIN) {
+          router.push('/admin')
+        } else {
+          router.push('/')
+        }
+        toastSuccess('Signin with Google successful!')
+      } else {
+        toastError('Signin with Google failed! Please try again.')
+      }
+    },
+    onError: (error: IHttpErrorResponseDto) => {
+      if (error.message) {
+        toastError(`${error.message}`)
+      } else {
+        toastError('Error occurred during signin with Google. Please try again.')
+      }
+    },
+  })
+
   const signin = useMutation({
     mutationKey: ['signin'],
     mutationFn: (payload: Signin) => authService.signin(payload),
@@ -177,5 +210,15 @@ export function useAuth() {
     },
   })
 
-  return { getMeById, signin, signup, resendOtp, changePassword, forgotPassword, verifyOtp, resetPassword }
+  return {
+    getMeById,
+    signin,
+    signup,
+    resendOtp,
+    changePassword,
+    forgotPassword,
+    verifyOtp,
+    resetPassword,
+    signinWithGoogle,
+  }
 }

@@ -12,12 +12,14 @@ interface PaginationCustomProps {
   currentPage: number
   onPageChange: (page: number) => void
   hidden?: boolean
+  className?: string
 }
 
 export default function PaginationCustom({
   totalPages,
   currentPage,
   onPageChange,
+  className,
   hidden = false,
 }: PaginationCustomProps) {
   const handlePrevious = () => {
@@ -34,7 +36,7 @@ export default function PaginationCustom({
   return (
     <div>
       <Pagination className="mt-4" hidden={hidden}>
-        <PaginationContent>
+        <PaginationContent className={className}>
           <PaginationItem className={currentPage === 1 ? 'opacity-50 pointer-events-none' : ''}>
             <PaginationPrevious onClick={() => handlePrevious()} />
           </PaginationItem>
