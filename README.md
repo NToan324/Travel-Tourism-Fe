@@ -1,7 +1,3 @@
-Dưới đây là phiên bản **README.md** được viết lại hoàn toàn phù hợp cho dự án **ChatBot Du Lịch Việt Nam** (Travel Assistant Chatbot), thay thế nội dung cũ của dự án e-commerce 👇
-
----
-
 # 🧭 Travel-Tourism ChatBot
 
 Ứng dụng **Trợ lý ảo du lịch Việt Nam** sử dụng công nghệ **AI Agent + RAG (Retrieval-Augmented Generation)** giúp người dùng **lên kế hoạch du lịch thông minh**, **tra cứu địa điểm**, và **tư vấn hành trình cá nhân hóa** cho 3 thành phố lớn:
