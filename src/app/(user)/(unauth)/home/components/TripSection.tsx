@@ -46,11 +46,16 @@ export const TripSection = () => {
     <section className="min-h-screen flex flex-col gap-10 justify-between items-center py-10 md:py-20 px-10 md:px-[140px] lg:px-[220px] bg-white">
       <div className="flex flex-col justify-center items-center gap-4 md:px-20">
         <div className="relative w-full flex flex-col justify-center items-center">
-          <h2 className="text-[clamp(1.5rem,5vw,3rem)] text-center font-[550]">Discover Your Perfect Journey</h2>
-          <p className="text-[clamp(3rem,10vw,12.5rem)] uppercase text-black/5 absolute font-bold">TRIPS</p>
+          <h2 className="text-[clamp(1.5rem,5vw,3rem)] text-center font-[550]">
+            Thiết kế chuyến đi dành riêng cho bạn
+          </h2>
+          <p className="text-[clamp(3rem,10vw,12.5rem)] uppercase text-black/5 absolute font-bold tracking-wider">
+            Chuyến Đi
+          </p>
         </div>
         <p className="mt-7 md:mt-14 w-full md:max-w-3/5 text-center text-black">
-          From mountain adventures to tranquil beach retreats, we curate personalized travel experiences.
+          Để chúng tôi giúp bạn tạo ra những kỷ niệm đáng nhớ với các chuyến đi được thiết kế riêng phù hợp với sở thích
+          và ngân sách của
         </p>
       </div>
 

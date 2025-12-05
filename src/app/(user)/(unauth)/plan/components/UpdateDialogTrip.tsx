@@ -55,8 +55,8 @@ const UpdateDialogTrip = ({ open, setOpen, data }: UpdateDialogTripProps) => {
       end_date: data.end_date.toISOString(),
       weather_summary: {
         avg_temp: 25,
-        condition: 'This is condition',
-        notes: ' This is notes',
+        condition: 'Đẹp trời',
+        notes: ' Đây là ghi chú về thời tiết',
       },
     }
 
@@ -70,7 +70,7 @@ const UpdateDialogTrip = ({ open, setOpen, data }: UpdateDialogTripProps) => {
 
     updateSchedule(payload, {
       onSuccess: () => {
-        toastSuccess('Schedule created successfully!')
+        toastSuccess('Lịch trình đã được cập nhật thành công!')
         form.reset()
         setOpen(false)
         setAvatarPreview(null)
@@ -122,7 +122,7 @@ const UpdateDialogTrip = ({ open, setOpen, data }: UpdateDialogTripProps) => {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="!max-w-7xl w-full h-[90vh] overscroll-y-auto">
         <Form {...form}>
-          <DialogTitle className="text-2xl font-semibold text-center">Update Trip</DialogTitle>
+          <DialogTitle className="text-2xl font-semibold text-center">Cập nhật chuyến đi</DialogTitle>
           <form className="max-h-[500px] md:flex-row flex-col flex gap-8 w-full p-2">
             <div className="overflow-auto grid grid-cols-1 md:grid-cols-2 gap-8 w-full md:w-2/3">
               <TripCoverImageUploader avatarPreview={avatarPreview} setAvatarPreview={setAvatarPreview} />
@@ -161,7 +161,7 @@ const UpdateDialogTrip = ({ open, setOpen, data }: UpdateDialogTripProps) => {
                 className="w-full h-12 max-w-[200px] rounded-full col-span-2 text-black"
                 onClick={() => setOpen(false)}
               >
-                Cancel
+                Hủy
               </Button>
               <Button
                 onClick={form.handleSubmit(handleSubmit)}
@@ -169,7 +169,7 @@ const UpdateDialogTrip = ({ open, setOpen, data }: UpdateDialogTripProps) => {
                 type="submit"
                 className="w-full bg-blue-600 h-12 max-w-[200px] rounded-full col-span-2 hover:bg-blue-700 text-white"
               >
-                Update Schedule
+                Cập nhật lịch trình
                 {(isPendingUpdateSchedule || isUploadingImage) && <Loading />}
               </Button>
             </div>

@@ -41,9 +41,9 @@ export default function ResetPassword({ resetToken }: ResetPasswordProps) {
     <main>
       <div className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] gap-10 w-full px-7 pb-4 lg:px-[120px] lg:pb-20 pt-12">
         <div className="flex flex-col gap-3 justify-between items-center">
-          <p className="text-2xl font-bold text-center">Reset your password</p>
+          <p className="text-2xl font-bold text-center">Đặt lại mật khẩu</p>
           <p className="text-sm text-black/60 text-center">
-            Enter your new password below to complete the reset process
+            Vui lòng nhập mật khẩu mới của bạn bên dưới để khôi phục quyền truy cập vào tài khoản của bạn.
           </p>
         </div>
         <Form {...form}>
@@ -56,8 +56,8 @@ export default function ResetPassword({ resetToken }: ResetPasswordProps) {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormControl>
-                    <div className="relative w-full max-w-[420px]">
+                  <div className="relative w-full max-w-[420px]">
+                    <FormControl>
                       <FloatingInput
                         type={showNewPassword ? 'text' : 'password'}
                         id="newPassword"
@@ -65,22 +65,22 @@ export default function ResetPassword({ resetToken }: ResetPasswordProps) {
                         value={field.value}
                         onChange={field.onChange}
                       />
-                      {showNewPassword ? (
-                        <LuEyeOff
-                          className="absolute top-[14px] right-3 cursor-pointer"
-                          size={20}
-                          onClick={() => setShowNewPassword(false)}
-                        />
-                      ) : (
-                        <LuEye
-                          className="absolute top-[14px] right-3 cursor-pointer"
-                          size={20}
-                          onClick={() => setShowNewPassword(true)}
-                        />
-                      )}
-                      <FloatingLabel htmlFor="newPassword">New password</FloatingLabel>
-                    </div>
-                  </FormControl>
+                    </FormControl>
+                    {showNewPassword ? (
+                      <LuEyeOff
+                        className="absolute top-[14px] right-3 cursor-pointer"
+                        size={20}
+                        onClick={() => setShowNewPassword(false)}
+                      />
+                    ) : (
+                      <LuEye
+                        className="absolute top-[14px] right-3 cursor-pointer"
+                        size={20}
+                        onClick={() => setShowNewPassword(true)}
+                      />
+                    )}
+                    <FloatingLabel htmlFor="newPassword">Mật khẩu mới</FloatingLabel>
+                  </div>
                   {form.formState.errors.password && (
                     <p className="text-red-500 text-sm mt-2">{form.formState.errors.password.message}</p>
                   )}
@@ -92,8 +92,8 @@ export default function ResetPassword({ resetToken }: ResetPasswordProps) {
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormControl>
-                    <div className="relative w-full max-w-[420px]">
+                  <div className="relative w-full max-w-[420px]">
+                    <FormControl>
                       <FloatingInput
                         type={showConfirmNewPassword ? 'text' : 'password'}
                         id="confirmNewPassword"
@@ -101,22 +101,22 @@ export default function ResetPassword({ resetToken }: ResetPasswordProps) {
                         value={field.value}
                         onChange={field.onChange}
                       />
-                      {showConfirmNewPassword ? (
-                        <LuEyeOff
-                          className="absolute top-[14px] right-3 cursor-pointer"
-                          size={20}
-                          onClick={() => setShowConfirmNewPassword(false)}
-                        />
-                      ) : (
-                        <LuEye
-                          className="absolute top-[14px] right-3 cursor-pointer"
-                          size={20}
-                          onClick={() => setShowConfirmNewPassword(true)}
-                        />
-                      )}
-                      <FloatingLabel htmlFor="confirmNewPassword">Confirm new password</FloatingLabel>
-                    </div>
-                  </FormControl>
+                    </FormControl>
+                    {showConfirmNewPassword ? (
+                      <LuEyeOff
+                        className="absolute top-[14px] right-3 cursor-pointer"
+                        size={20}
+                        onClick={() => setShowConfirmNewPassword(false)}
+                      />
+                    ) : (
+                      <LuEye
+                        className="absolute top-[14px] right-3 cursor-pointer"
+                        size={20}
+                        onClick={() => setShowConfirmNewPassword(true)}
+                      />
+                    )}
+                    <FloatingLabel htmlFor="confirmNewPassword">Xác nhận mật khẩu mới</FloatingLabel>
+                  </div>
                   {form.formState.errors.confirmPassword && (
                     <p className="text-red-500 text-sm mt-2">{form.formState.errors.confirmPassword.message}</p>
                   )}
@@ -128,7 +128,7 @@ export default function ResetPassword({ resetToken }: ResetPasswordProps) {
               type="submit"
               className="w-full text-base font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl h-12"
             >
-              Send Code
+              Đặt lại mật khẩu
               {isPending && <Loading />}
             </Button>
           </form>

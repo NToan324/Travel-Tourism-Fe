@@ -77,7 +77,7 @@ export default function ManualSchedulePage() {
       for (let i = currentLength; i < duration; i++) {
         append({
           day: i + 1,
-          title: `Day ${i + 1}`,
+          title: `Ngày ${i + 1}`,
           activities: [],
         })
       }
@@ -112,7 +112,7 @@ export default function ManualSchedulePage() {
               type="submit"
               className="w-full bg-blue-600 h-12 rounded-full col-span-2 hover:bg-blue-700 text-white"
             >
-              Create Schedule
+              Tạo lịch trình
               {(isPendingCreateSchedule || isUploadingImage) && <Loading />}
             </Button>
           </div>
@@ -130,9 +130,9 @@ export default function ManualSchedulePage() {
               tips: form.watch('tips'),
               user_id: '',
               trip_id: '',
+              trip_cover_image: avatarPreview?.src ?? '',
             }}
             ItineraryColumn={1}
-            coverImage={avatarPreview?.src ?? ''}
           />
         </form>
       </Form>

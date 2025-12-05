@@ -5,8 +5,10 @@ import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 interface CircularProgressProps {
-  value: number
   renderLabel?: (progress: number) => number | string
+  currentValue: number
+  totalValue: number
+  value?: number
   size?: number
   strokeWidth?: number
   circleStrokeWidth?: number
@@ -20,35 +22,34 @@ interface CircularProgressProps {
 }
 
 export const CircularProgress = ({
-  value,
   renderLabel,
-  className,
+  currentValue,
+  totalValue,
   progressClassName,
   labelClassName,
+  showLabel = true,
   labelTitle = '',
-  showLabel,
   shape = 'round',
-  size = 100,
-  strokeWidth,
+  size = 120,
   circleStrokeWidth = 10,
   progressStrokeWidth = 10,
 }: CircularProgressProps) => {
-  const radius = size / 2 - 10
-  const circumference = Math.ceil(3.14 * radius * 2)
-  const percentage = Math.ceil(circumference * ((100 - value) / 100))
+  // % hoàn thành
+  const percentage = totalValue === 0 ? 0 : currentValue / totalValue
 
-  const viewBox = `-${size * 0.125} -${size * 0.125} ${size * 1.25} ${size * 1.25}`
+  // Tính toán vòng tròn
+  const radius = size / 2 - 10
+  const circumference = 2 * Math.PI * radius
+  const offset = circumference - percentage * circumference
 
   return (
     <div className="relative">
       <svg
         width={size}
         height={size}
-        viewBox={viewBox}
-        version="1.1"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ transform: 'rotate(-90deg)' }}
+        viewBox={`0 0 ${size} ${size}`}
         className="relative"
+        style={{ transform: 'rotate(-90deg)' }}
       >
         {/* Base Circle */}
         <circle
@@ -56,10 +57,8 @@ export const CircularProgress = ({
           cx={size / 2}
           cy={size / 2}
           fill="transparent"
-          strokeWidth={strokeWidth ?? circleStrokeWidth}
-          strokeDasharray={circumference}
-          strokeDashoffset="0"
-          className={cn('stroke-primary/25', className)}
+          stroke="rgba(255,255,255,0.15)"
+          strokeWidth={circleStrokeWidth}
         />
 
         {/* Progress */}
@@ -67,18 +66,22 @@ export const CircularProgress = ({
           r={radius}
           cx={size / 2}
           cy={size / 2}
-          strokeWidth={strokeWidth ?? progressStrokeWidth}
-          strokeLinecap={shape}
-          strokeDashoffset={percentage}
           fill="transparent"
+          stroke="var(--primary)"
+          strokeWidth={progressStrokeWidth}
           strokeDasharray={circumference}
-          className={cn('stroke-primary', progressClassName)}
+          strokeDashoffset={offset}
+          strokeLinecap={shape}
+          className={progressClassName}
         />
       </svg>
+
       {showLabel && (
-        <div className={cn('absolute inset-0 flex items-center justify-center text-md', labelClassName)}>
-          {renderLabel ? renderLabel(value) : value}
-          <p className="text-xs text-white">{labelTitle}</p>
+        <div className={cn('absolute inset-0 flex flex-col items-center justify-center', labelClassName)}>
+          <span className="text-xl font-semibold">
+            {renderLabel ? renderLabel(Math.floor(percentage * 100)) : `${Math.floor(percentage * 100)}%`}
+          </span>
+          {labelTitle && <p className="text-xs text-white">{labelTitle}</p>}
         </div>
       )}
     </div>

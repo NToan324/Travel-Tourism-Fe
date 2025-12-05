@@ -17,10 +17,10 @@ import { Input } from '@/components/ui/input'
 
 export default function TodoPlanCard() {
   const [todos, setTodos] = useState([
-    { id: 1, text: 'Buy a coffee in Paris', completed: true },
-    { id: 2, text: 'Go to the Big Mountain', completed: false },
-    { id: 3, text: 'Eat at a real Japan restaurant', completed: false },
-    { id: 4, text: 'Swim in the Ocean', completed: false },
+    { id: 1, text: 'Mua một ly cà phê ở Paris', completed: true },
+    { id: 2, text: 'Đi đến Ngọn núi lớn', completed: false },
+    { id: 3, text: 'Ăn tại một nhà hàng Nhật Bản thật sự', completed: false },
+    { id: 4, text: 'Bơi trong đại dương', completed: false },
   ])
   const [open, setOpen] = useState(false)
   const [newTodo, setNewTodo] = useState('')
@@ -38,7 +38,7 @@ export default function TodoPlanCard() {
 
   return (
     <div className="bg-white rounded-3xl shadow p-6 w-full">
-      <h3 className="font-semibold mb-4 text-lg text-gray-800">To Do Plan For The Year</h3>
+      <h3 className="font-semibold mb-4 text-lg text-gray-800">Kế hoạch cần làm trong năm</h3>
 
       <ul className="text-left space-y-4 text-sm max-h-60 overflow-y-auto">
         {todos.map((todo) => (
@@ -64,23 +64,23 @@ export default function TodoPlanCard() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
           <Button className="w-full mt-5 h-10 rounded-full bg-blue-primary hover:bg-blue-hover text-white text-sm">
-            Add New Wish
+            Thêm kế hoạch mới
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Add a new plan</DialogTitle>
-            <DialogDescription>Write down something you want to achieve this year.</DialogDescription>
+            <DialogTitle>Thêm kế hoạch mới</DialogTitle>
+            <DialogDescription>Viết ra điều bạn muốn đạt được trong năm nay.</DialogDescription>
           </DialogHeader>
           <div className="py-4">
             <Input placeholder="e.g. Travel to Da Nang" value={newTodo} onChange={(e) => setNewTodo(e.target.value)} />
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)} className="mr-2 rounded-2xl">
-              Cancel
+              Hủy
             </Button>
             <Button onClick={handleAddTodo} className="bg-blue-primary hover:bg-blue-hover text-white rounded-2xl">
-              Add
+              Thêm
             </Button>
           </DialogFooter>
         </DialogContent>

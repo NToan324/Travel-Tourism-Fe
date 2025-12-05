@@ -4,16 +4,16 @@ import { z } from 'zod'
 import { PLACE } from '@/constant'
 
 const ActivitySchema = z.object({
-  time_start: z.string().regex(/^\d{2}:\d{2}$/, 'Invalid time_start format (HH:MM)'),
-  time_end: z.string().regex(/^\d{2}:\d{2}$/, 'Invalid time_end format (HH:MM)'),
-  description: z.string().nonempty('Description is required'),
+  time_start: z.string().regex(/^\d{2}:\d{2}$/, 'Định dạng thời gian bắt đầu không hợp lệ (HH:MM)'),
+  time_end: z.string().regex(/^\d{2}:\d{2}$/, 'Định dạng thời gian kết thúc không hợp lệ (HH:MM)'),
+  description: z.string().nonempty('Mô tả là bắt buộc'),
   type: z.enum(PLACE),
 })
 
 const ItinerarySchema = z.object({
-  day: z.number().int().positive('Day must be a positive integer'),
-  title: z.string().nonempty('Title is required'),
-  activities: z.array(ActivitySchema).min(1, 'Each day must have at least one activity'),
+  day: z.number().int().positive('Ngày phải là số nguyên dương'),
+  title: z.string().nonempty('Tiêu đề là bắt buộc'),
+  activities: z.array(ActivitySchema).min(1, 'Mỗi ngày phải có ít nhất một hoạt động'),
 })
 
 const WeatherSummarySchema = z.object({
@@ -23,22 +23,22 @@ const WeatherSummarySchema = z.object({
 })
 
 const AccommodationSchema = z.object({
-  name: z.string().nonempty('Please enter accommodation name'),
-  address: z.string().nonempty('Please enter accommodation address'),
-  price_range: z.string().nonempty('Please enter price range'),
+  name: z.string().nonempty('Vui lòng nhập tên chỗ ở'),
+  address: z.string().nonempty('Vui lòng nhập địa chỉ chỗ ở'),
+  price_range: z.string().nonempty('Vui lòng nhập khoảng giá chỗ ở'),
   notes: z.string().optional(),
 })
 
 export const scheduleSchema = z.object({
   trip_id: z.string().optional(),
   trip_cover_image: z.string().optional(),
-  location: z.string().nonempty('Location is required'),
-  duration_days: z.number().int().positive('Duration must be positive'),
-  start_date: z.date('Start date is required'),
-  end_date: z.date('End date is required'),
+  location: z.string().nonempty('Địa điểm không được để trống'),
+  duration_days: z.number().int().positive('Thời gian phải là số dương'),
+  start_date: z.date('Ngày bắt đầu là bắt buộc'),
+  end_date: z.date('Ngày kết thúc là bắt buộc'),
   weather_summary: WeatherSummarySchema.nonoptional(),
   accommodation: AccommodationSchema.nonoptional(),
-  itinerary: z.array(ItinerarySchema).min(1, 'At least one itinerary day is required'),
+  itinerary: z.array(ItinerarySchema).min(1, 'Ít nhất phải có một ngày trong hành trình'),
 
   tips: z.array(z.string()).optional(),
 })

@@ -26,7 +26,7 @@ export function TripDetailDialog({ open, setOpen, data }: TripDetailDialogProps)
       <DialogContent className="!max-w-4xl w-full h-3/4">
         {/* Header */}
         <DialogHeader className="p-6 border-b bg-gray-50">
-          <DialogTitle className="text-xl font-bold tracking-wide">Trip Details — {data?.location}</DialogTitle>
+          <DialogTitle className="text-xl font-bold tracking-wide">Chi tiết lịch trình — {data?.location}</DialogTitle>
           <DialogDescription className="text-sm text-gray-600">
             Xem đầy đủ thông tin lịch trình, khách sạn, thời tiết và các hoạt động du lịch của bạn.
           </DialogDescription>

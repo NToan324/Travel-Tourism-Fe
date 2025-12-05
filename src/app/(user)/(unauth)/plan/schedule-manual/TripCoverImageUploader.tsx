@@ -56,9 +56,9 @@ export default function TripCoverImageUploader({ avatarPreview, setAvatarPreview
   return (
     <div className="space-y-3 bg-white rounded-3xl shadow p-6 col-span-2">
       <div className="text-lg font-semibold flex items-center gap-2">
-        <CiImageOn className="text-blue-500" size={24} strokeWidth={0.8} /> Trip Cover Image
+        <CiImageOn className="text-blue-500" size={24} strokeWidth={0.8} /> Ảnh bìa chuyến đi
       </div>
-      <p className="text-sm text-gray-500">You can select up to 1 file (max 2 MB)</p>
+      <p className="text-sm text-gray-500">Bạn có thể chọn tối đa 1 tệp (tối đa 2 MB)</p>
 
       <div
         {...getRootProps()}
@@ -67,13 +67,13 @@ export default function TripCoverImageUploader({ avatarPreview, setAvatarPreview
         <MdOutlineCloudUpload className="text-gray-500" size={36} />
         <input {...getInputProps()} />
         {isDragActive ? (
-          <p className="text-gray-600">Drop your file here</p>
+          <p className="text-gray-600">Thả tệp của bạn vào đây</p>
         ) : (
           <p className="text-sm text-gray-500">
-            Drag & drop or <span className="text-blue-600 font-medium">select file</span> to upload
+            Kéo & thả hoặc <span className="text-blue-600 font-medium">chọn tệp</span> để tải lên
           </p>
         )}
-        <p className="text-xs text-gray-400">Supported: .jpg, .png, .svg</p>
+        <p className="text-xs text-gray-400">Hỗ trợ: .jpg, .png, .svg</p>
       </div>
 
       {avatarPreview && (

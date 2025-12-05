@@ -1,4 +1,5 @@
 import { PLACE } from '@/constant'
+import { GoogleCalendarEvent } from '@/utils/formatActivityToEvent'
 
 export interface SchedulePayload {
   trip_id: string
@@ -27,6 +28,12 @@ export interface ScheduleResponse {
   tips: string[]
   created_at: string
   trip_cover_image?: string
+  is_schedule_completed: boolean
+}
+
+export interface GoogleCalendarEventPayload {
+  schedule_id: string
+  payload: GoogleCalendarEvent[]
 }
 
 export interface WeatherSummary {

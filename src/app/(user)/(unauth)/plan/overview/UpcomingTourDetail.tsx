@@ -11,24 +11,24 @@ export default function UpcomingTourDetail({ tour }: { tour: ScheduleResponse })
 
   return (
     <div className="bg-[var(--color-blue-sky)] rounded-3xl p-6 h-fit">
-      <h3 className="font-semibold mb-2 text-gray-800">About</h3>
+      <h3 className="font-semibold mb-2 text-gray-800">Tổng quan chuyến đi</h3>
       <p className="text-sm text-gray-600 leading-relaxed mb-5">{tour.itinerary.map((item) => item.title).join(' ')}</p>
 
       {/* Stats */}
       <div className="flex justify-between mb-5 text-sm text-gray-700">
         <div className="text-center">
           <p className="font-semibold text-lg">{tour.itinerary.length}</p>
-          <p>Itinerary</p>
+          <p>Lịch trình</p>
         </div>
         <div className="text-center">
           <p className="font-semibold text-lg">{tour.tips.length}</p>
-          <p>Tips</p>
+          <p>Lời khuyên</p>
         </div>
         <div className="text-center">
           <p className="font-semibold text-lg">
             {tour.itinerary.reduce((total, item) => total + (item.activities ? item.activities.length : 0), 0)}
           </p>
-          <p>Activities</p>
+          <p>Hoạt động</p>
         </div>
       </div>
 
@@ -46,7 +46,7 @@ export default function UpcomingTourDetail({ tour }: { tour: ScheduleResponse })
 
       {/* Recommended */}
       <div>
-        <h4 className="font-semibold text-gray-800 mb-3 text-sm">Accommodation</h4>
+        <h4 className="font-semibold text-gray-800 mb-3 text-sm">Nơi lưu trú</h4>
         <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3">
           {/* Name */}
           <p className="font-semibold text-gray-800 text-sm">{tour.accommodation.name || 'Khách sạn'}</p>

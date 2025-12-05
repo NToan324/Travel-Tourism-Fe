@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { v4 } from 'uuid'
 
+import { ConfirmDeleteModal } from '@/app/(admin)/admin/documents/components/ConfirmDeleteModal'
 import ChatHeader from '@/app/(user)/(unauth)/chat-ai/components/ChatHeader'
 import ChatInput from '@/app/(user)/(unauth)/chat-ai/components/ChatInput'
 import ChatMessages from '@/app/(user)/(unauth)/chat-ai/components/ChatMessages'
@@ -11,7 +12,13 @@ import EmptyState from '@/app/(user)/(unauth)/chat-ai/components/EmptyState'
 import Sidebar from '@/app/(user)/(unauth)/chat-ai/components/Sidebar'
 import { toastError } from '@/components/main/toastify'
 import { MESSAGE_ROLE, RESPONSE_TYPE } from '@/constant'
-import { useAskQuestion, useCreateSchedule, useGetChatBySessionId, useInfinteGetChatHistory } from '@/hooks/useChat'
+import {
+  useAskQuestion,
+  useCreateSchedule,
+  useDeleteChatBySessionId,
+  useGetChatBySessionId,
+  useInfinteGetChatHistory,
+} from '@/hooks/useChat'
 import { useAuthStore } from '@/stores/auth.store'
 import { ChatHistory, Message, ScheduleData } from '@/types/chat.type'
 import { normalizeResponse } from '@/utils/helpers'
@@ -21,13 +28,19 @@ export default function AIChatPage() {
   const uuid = useRef(v4()).current
   const router = useRouter()
   const searchParams = useSearchParams()
+  const [deleteSessionId, setDeleteSessionId] = useState<string | null>(null)
 
   const [scheduleMode, setScheduleMode] = useState(false)
   const [file, setFile] = useState<File | null>(null)
   const [input, setInput] = useState('')
 
-  const { data: chatHistory, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinteGetChatHistory()
+  const { data: chatHistory, fetchNextPage, hasNextPage, isFetchingNextPage, isPending } = useInfinteGetChatHistory()
   const { mutate: getSessionById } = useGetChatBySessionId()
+  const { mutate: deleteChatBySessionId, isPending: isDeleting } = useDeleteChatBySessionId({
+    onClose: () => {
+      setDeleteSessionId(null)
+    },
+  })
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -43,12 +56,23 @@ export default function AIChatPage() {
     }
   }
 
-  const [activeSession, setActiveSession] = useState<Partial<ChatHistory>>(
-    chatHistory?.pages[0].data.docs[0] || {
-      messages: [],
-      session_id: '',
+  const handleDeleteSession = () => {
+    if (deleteSessionId) {
+      if (activeSession.session_id === deleteSessionId) {
+        router.replace('/chat-ai')
+        setActiveSession({
+          messages: [],
+          session_id: '',
+        })
+      }
+      deleteChatBySessionId(deleteSessionId)
     }
-  )
+  }
+
+  const [activeSession, setActiveSession] = useState<Partial<ChatHistory>>({
+    messages: [],
+    session_id: '',
+  })
 
   const handleFectchNextPage = () => {
     if (hasNextPage && !isFetchingNextPage) {
@@ -56,13 +80,19 @@ export default function AIChatPage() {
     }
   }
 
-  const { mutateAsync: askQuestion } = useAskQuestion()
-  const { mutateAsync: createSchedule } = useCreateSchedule()
+  const { mutateAsync: askQuestion, isPending: isAskingQuestion } = useAskQuestion()
+  const { mutateAsync: createSchedule, isPending: isCreatingSchedule } = useCreateSchedule()
 
   const handleSend = async () => {
     if (!input.trim()) return
 
-    const userMsg: Message = { role: MESSAGE_ROLE.HUMAN, content: input, timestamp: new Date().toISOString() }
+    const userMsg: Message = {
+      role: MESSAGE_ROLE.HUMAN,
+      content: input,
+      timestamp: new Date().toISOString(),
+      trip_id: null,
+      trip_details: null,
+    }
     const updatedSession = {
       ...activeSession,
       messages: [...activeSession.messages!, userMsg],
@@ -70,12 +100,12 @@ export default function AIChatPage() {
 
     setInput('')
 
-    // Add loading message
     const loadingMsg: Message = {
       role: MESSAGE_ROLE.AI,
       content: 'Bạn chờ xíu nha, tôi đang tìm kiếm thông tin cho bạn đây!',
-      timestamp: new Date().toISOString(),
       responseType: RESPONSE_TYPE.LOADING,
+      trip_id: null,
+      trip_details: null,
     }
 
     const sessionWithLoading = {
@@ -95,30 +125,34 @@ export default function AIChatPage() {
       response = await askQuestion({ session_id: activeSession.session_id || uuid, message: userMsg.content })
     }
 
-    // Normalize response
     const normalized = normalizeResponse(response.answer)
 
     const scheduleData: ScheduleData | undefined = normalized.data
+    const timestamp = response.timestamp
     response = normalized.message
 
     const finalReply: Message = {
       role: MESSAGE_ROLE.AI,
       content: response,
-      data: scheduleData,
-      timestamp: new Date().toISOString(),
+      timestamp: timestamp,
+      trip_id: scheduleData ? scheduleData.trip_id : null,
+      trip_details: scheduleData || null,
     }
 
     const messagesWithoutLoading = sessionWithLoading.messages.slice(0, -1)
     const sessionWithReply = {
       ...sessionWithLoading,
       messages: [...messagesWithoutLoading, finalReply],
+      session_id: activeSession.session_id || uuid,
     }
 
     setActiveSession(sessionWithReply)
   }
 
-  const handleSetActiveSession = (session: Partial<ChatHistory>) => {
-    setActiveSession(session)
+  const handleSetActiveSession = (session: ChatHistory) => {
+    if (session.session_id === '') {
+      setActiveSession(session)
+    }
     router.replace(`/chat-ai?${session.session_id}`)
   }
 
@@ -147,22 +181,21 @@ export default function AIChatPage() {
 
   return (
     <section className="min-h-screen w-full bg-white flex justify-center items-start p-2 md:p-6">
-      <div
-        id="container"
-        className="w-full bg-[#eff7ff] flex justify-center items-start p-0 md:p-6 mb-6 rounded-4xl gap-4"
-      >
+      <div id="container" className="w-full flex justify-center items-start rounded-4xl gap-4">
         {user && (
           <Sidebar
             chatHistory={chatHistory?.pages.flatMap((page) => page.data.docs) || []}
             activeSession={activeSession}
             handleSetActiveSession={handleSetActiveSession}
+            isPending={isPending}
             isFetchingNextPage={isFetchingNextPage}
             handleFetchNextPage={handleFectchNextPage}
+            setDeleteSessionId={setDeleteSessionId}
           />
         )}
 
         {/* Chat area */}
-        <main className="min-h-screen relative w-full flex flex-col md:justify-between justify-start bg-white rounded-2xl">
+        <main className="min-h-screen relative w-full flex overflow-hidden flex-col md:justify-between justify-start bg-white border border-gray-200 rounded-2xl">
           <ChatHeader activeSession={activeSession} />
 
           {activeSession.messages?.length === 0 ? (
@@ -182,9 +215,18 @@ export default function AIChatPage() {
             setScheduleMode={setScheduleMode}
             user={user}
             className="md:relative md:bottom-0 absolute bottom-44"
+            isPending={isAskingQuestion || isCreatingSchedule}
           />
         </main>
       </div>
+      {deleteSessionId && (
+        <ConfirmDeleteModal
+          onConfirm={() => handleDeleteSession()}
+          onOpenChange={() => setDeleteSessionId(null)}
+          open={!!deleteSessionId}
+          isPending={isDeleting}
+        />
+      )}
     </section>
   )
 }

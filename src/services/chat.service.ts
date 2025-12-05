@@ -2,7 +2,7 @@ import { SearchParams } from 'next/dist/server/request/search-params'
 
 import { httpClient as axios } from '@/http'
 import { ApiResponse } from '@/http/types/http.response'
-import { AIResponse, AskQuestion, ChatHistory, ChatMessageBySessionId } from '@/types/chat.type'
+import { AIResponse, AskQuestion, ChatHistory, ChatMessageBySessionId, DeleteChatResponse } from '@/types/chat.type'
 import { PaginatedResponse } from '@/types/common.type'
 
 class ChatService {
@@ -25,6 +25,11 @@ class ChatService {
 
   getChatBySessionId = async (sessionId: string) => {
     const response = await axios.get<ApiResponse<ChatMessageBySessionId>>(`/chat/${sessionId}`)
+    return response.data
+  }
+
+  deleteChatBySessionId = async (sessionId: string) => {
+    const response = await axios.delete<ApiResponse<DeleteChatResponse>>(`/chat/${sessionId}`)
     return response.data
   }
 }

@@ -34,8 +34,8 @@ export const HeroSection = () => {
               height={50}
               className="absolute right-[100px] md:right-6 bottom-2 md:bottom-40"
             />
-            <p className="leading-10 text-start max-w-[300px] font-[550] md:block hidden">
-              Experience the thrill of exploring new places and creating unforgettable memories!
+            <p className="leading-10 text-start max-w-[300px] font-normal md:block hidden">
+              Trải nghiệm những chuyến đi đáng nhớ với chúng tôi. Khám phá, tận hưởng và tạo nên kỷ niệm suốt đời.
             </p>
           </div>
         </div>

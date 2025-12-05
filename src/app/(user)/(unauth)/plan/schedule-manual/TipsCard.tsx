@@ -19,7 +19,7 @@ export default function TipsCard() {
     <Card className="col-span-2">
       <CardHeader>
         <CardTitle className="text-lg font-semibold flex items-center gap-2">
-          <MdOutlineTipsAndUpdates className="text-blue-500" size={24} /> Tips
+          <MdOutlineTipsAndUpdates className="text-blue-500" size={24} /> Lời khuyên / Mẹo du lịch
         </CardTitle>
       </CardHeader>
 
@@ -32,7 +32,7 @@ export default function TipsCard() {
               render={({ field }) => (
                 <FormItem className="space-y-3 w-full">
                   <FormControl>
-                    <Input {...field} className="h-12" placeholder="e.g. Bring light raincoat" value={tip} />
+                    <Input {...field} className="h-12" placeholder="e.g. Mang theo áo mưa nhẹ" value={tip} />
                   </FormControl>
                 </FormItem>
               )}
@@ -54,7 +54,7 @@ export default function TipsCard() {
         ))}
 
         <Button type="button" variant="outline" className="h-12" onClick={() => form.setValue('tips', [...tips, ''])}>
-          <HiOutlinePlusSm /> Add Tip
+          <HiOutlinePlusSm /> Thêm lời khuyên / mẹo du lịch
         </Button>
       </CardContent>
     </Card>

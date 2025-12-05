@@ -9,32 +9,34 @@ import { User } from '@/types/auth.type'
 
 interface ChatInputProps {
   input: string
+  file: File | null
+  scheduleMode: boolean
+  user: User | null
+  isPending: boolean
+  className?: string
   setInput: (value: string) => void
   handleSend: () => void
-  scheduleMode: boolean
   setScheduleMode: (value: boolean) => void
-  file: File | null
   setFile: React.Dispatch<React.SetStateAction<File | null>>
   handleFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void
-  user: User | null
-  className?: string
 }
 
 export default function ChatInput({
   input,
+  className,
+  scheduleMode,
+  file,
+  user,
+  isPending,
   setInput,
   handleSend,
-  scheduleMode,
   setScheduleMode,
   setFile,
-  file,
   handleFileChange,
-  user,
-  className,
 }: ChatInputProps) {
   return (
     <footer className={cn('p-3 flex flex-col items-center gap-2 w-full bg-transparent', className)}>
-      <div className="flex flex-col w-full max-w-4xl px-2 py-2 bg-white border rounded-3xl">
+      <div className="flex flex-col w-full max-w-4xl px-2 py-2 border rounded-3xl">
         <div className="flex items-center gap-2 w-full">
           <input
             value={input}
@@ -45,7 +47,7 @@ export default function ChatInput({
             className="w-full px-3 py-2 rounded-xl h-12 focus:outline-none focus:ring-0  text-sm"
           />
 
-          <Button onClick={handleSend} className="bg-blue-600 h-10 w-10 rounded-full">
+          <Button onClick={handleSend} className="bg-blue-600 h-10 w-10 rounded-full" disabled={isPending}>
             <Send className="size-4" />
           </Button>
         </div>
@@ -60,7 +62,7 @@ export default function ChatInput({
                   className={`flex items-center gap-2 rounded-xl px-4 py-2 h-9 hover:bg-white text-blue-primary border border-blue-primary hover:text-blue-600 transition-colors duration-300 cursor-pointer`}
                 >
                   <IoDocumentTextOutline />
-                  <span className="text-xs">Document</span>
+                  <span className="text-xs">Tài liệu</span>
                 </div>
               </label>
             </>
@@ -76,7 +78,7 @@ export default function ChatInput({
                 } flex items-center gap-2 rounded-xl px-4 py-2 transition-colors duration-300`}
               >
                 <LuSquareDashedMousePointer />
-                <span className="text-xs">Schedule</span>
+                <span className="text-xs">Lên lịch trình</span>
               </Button>
             )}
           </div>
@@ -89,7 +91,10 @@ export default function ChatInput({
         </div>
       </div>
 
-      <p className="text-center text-xs text-gray-400 mt-2">ChatBot may provide inaccurate or outdated information.</p>
+      <p className="text-center text-xs text-gray-400 mt-2">
+        Trợ lý có thể giúp bạn lên kế hoạch du lịch, tạo lịch trình và gợi ý các điểm tham quan dựa trên sở thích của
+        bạn.
+      </p>
     </footer>
   )
 }

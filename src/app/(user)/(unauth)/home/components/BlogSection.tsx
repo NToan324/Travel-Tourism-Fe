@@ -17,13 +17,16 @@ export const BlogSection = () => {
     <section className="min-h-screen flex flex-col gap-10 justify-between items-center py-10 md:py-20 px-10 bg-white">
       <div className="flex flex-col justify-center items-center gap-4 md:px-20">
         <div className="relative w-full flex flex-col justify-center items-center">
-          <h2 className="text-[clamp(1.5rem,5vw,3rem)] text-center font-[550]">Featured Destinations</h2>
+          <h2 className="text-[clamp(1.5rem,5vw,3rem)] text-center font-[550]">
+            Khám phá các điểm đến hàng đầu thế giới
+          </h2>
           <p className="text-[clamp(3rem,10vw,12.5rem)] uppercase text-black/5 absolute font-bold tracking-wider">
-            destination
+            Điểm đến
           </p>
         </div>
         <p className="mt-7 md:mt-14 w-full md:max-w-3/5 text-center text-black">
-          Handpicked travel experiences to the most iconic, breathtaking, and exciting locations.
+          Những trải nghiệm du lịch được chọn lọc kỹ lưỡng đến những địa điểm mang tính biểu tượng, ngoạn mục và thú vị
+          nhất.
         </p>
       </div>
 

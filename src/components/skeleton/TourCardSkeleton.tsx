@@ -14,8 +14,8 @@ export default function TourCardSkeleton({ className }: TourCardSkeletonProps) {
   return (
     <div className={cn('bg-white relative rounded-3xl min-w-[300px] shadow w-1/3 overflow-hidden', className)}>
       {/* IMAGE */}
-      <div className="relative h-40 w-full">
-        <Skeleton height="100%" width="100%" />
+      <div className="relative -top-1 h-40 w-full">
+        <Skeleton height="100%" width="100%" className="!rounded-none" />
       </div>
 
       {/* LOCATION BADGE */}

@@ -15,12 +15,8 @@ export const SearchBar = () => {
           <FaLocationDot className="text-blue-600" size={18} />
         </div>
         <div className="flex text-black flex-col justify-center items-start gap-1">
-          <p className="font-[550] text-lg">Location</p>
-          <input
-            type="text"
-            placeholder="Enter your destination"
-            className="bg-none text-sm border-none outline-none"
-          />
+          <p className="font-[550] text-lg">Địa điểm</p>
+          <input type="text" placeholder="Nhập điểm đến của bạn" className="bg-none text-sm border-none outline-none" />
         </div>
       </div>
 
@@ -29,10 +25,10 @@ export const SearchBar = () => {
           <MdFastfood className="text-orange-600" size={18} />
         </div>
         <div className="flex text-black flex-col justify-center items-start gap-1">
-          <p className="font-[550] text-lg">Food</p>
+          <p className="font-[550] text-lg">Thức ăn</p>
           <input
             type="text"
-            placeholder="Enter your favorite food"
+            placeholder="Nhập món ăn yêu thích của bạn"
             className="bg-none text-sm border-none outline-none"
           />
         </div>
@@ -43,13 +39,17 @@ export const SearchBar = () => {
           <FaHotel className="text-green-600" size={18} />
         </div>
         <div className="flex text-black flex-col justify-center items-start gap-1">
-          <p className="font-[550] text-lg">Hotel</p>
-          <input type="text" placeholder="Enter your hotel" className="bg-none text-sm border-none outline-none" />
+          <p className="font-[550] text-lg">Khách sạn</p>
+          <input
+            type="text"
+            placeholder="Nhập khách sạn của bạn"
+            className="bg-none text-sm border-none outline-none"
+          />
         </div>
       </div>
 
-      <Button className="rounded-full bg-blue-600 hover:bg-blue-700 md:w-1/4 w-full h-full flex justify-between px-2 items-center gap-2">
-        <span className="ml-4">Find my adventure</span>
+      <Button className="rounded-full bg-blue-300 md:bg-blue-600 hover:bg-blue-700 md:w-1/4 w-full h-full flex justify-between px-2 items-center gap-2">
+        <span className="ml-4">Tìm cuộc phiêu lưu của tôi</span>
         <div className="bg-white rounded-full w-10 h-10 flex justify-center items-center">
           <FiSearch className="text-black" size={20} />
         </div>

@@ -33,9 +33,9 @@ export default function page() {
     <main>
       <div className="flex flex-col items-center justify-center min-h-[calc(100vh-100px)] gap-10 w-full px-7 pb-4 lg:px-[120px] lg:pb-20 pt-12">
         <div className="flex flex-col gap-3 justify-between items-center">
-          <p className="text-2xl font-bold text-center">Reset your password</p>
+          <p className="text-2xl font-bold text-center">Đặt lại mật khẩu</p>
           <p className="text-sm text-black/60 text-center">
-            Enter your email address below and we’ll send you <br /> a verification code to reset your password.
+            Nhập địa chỉ email của bạn bên dưới và chúng tôi sẽ gửi cho bạn <br /> mã xác minh để đặt lại mật khẩu.
           </p>
         </div>
         <Form {...form}>
@@ -70,7 +70,7 @@ export default function page() {
               type="submit"
               className="w-full text-base font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl h-12"
             >
-              Send Code
+              Gửi mã xác minh
               {isPending && <Loading />}
             </Button>
           </form>

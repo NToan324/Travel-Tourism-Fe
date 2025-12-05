@@ -40,16 +40,28 @@ export function useAuth() {
         } else {
           router.push('/')
         }
-        toastSuccess('Signin with Google successful!')
+        toastSuccess('Đăng nhập thành công!')
       } else {
-        toastError('Signin with Google failed! Please try again.')
+        toastError('Đăng nhập với Google thất bại! Vui lòng thử lại.')
       }
     },
     onError: (error: IHttpErrorResponseDto) => {
       if (error.message) {
         toastError(`${error.message}`)
       } else {
-        toastError('Error occurred during signin with Google. Please try again.')
+        toastError('Đã xảy ra lỗi trong quá trình đăng nhập với Google. Vui lòng thử lại.')
+      }
+    },
+  })
+
+  const googleCalendarAuthenticate = useMutation({
+    mutationKey: ['googleCalendarAuthenticate'],
+    mutationFn: () => authService.googleCalendarAuthenticate(),
+    onError: (error: IHttpErrorResponseDto) => {
+      if (error.message) {
+        toastError(`${error.message}`)
+      } else {
+        toastError('Đã xảy ra lỗi trong quá trình xác thực Google Calendar. Vui lòng thử lại.')
       }
     },
   })
@@ -73,9 +85,9 @@ export function useAuth() {
         } else {
           router.push('/')
         }
-        toastSuccess('Signin successful!')
+        toastSuccess('Đăng nhập thành công!')
       } else {
-        toastError('Signin failed! Please try again.')
+        toastError('Đăng nhập thất bại! Vui lòng thử lại.')
       }
     },
     onError: (error: IHttpErrorResponseDto) => {
@@ -83,7 +95,7 @@ export function useAuth() {
       if (error.message) {
         toastError(`${error.message}`)
       } else {
-        toastError('Error occurred during signin. Please try again.')
+        toastError('Đã xảy ra lỗi trong quá trình đăng nhập. Vui lòng thử lại.')
       }
     },
   })
@@ -93,17 +105,17 @@ export function useAuth() {
     mutationFn: (payload: Signup) => authService.signup(payload),
     onSuccess: (response) => {
       if (response.data) {
-        toastSuccess('Signup successful! Please log in.')
+        toastSuccess('Đăng ký thành công! Vui lòng đăng nhập.')
         router.push('/signin')
       } else {
-        toastError('Signup failed! Please try again.')
+        toastError('Đăng ký thất bại! Vui lòng thử lại.')
       }
     },
     onError: (error: IHttpErrorResponseDto) => {
       if (error.message) {
         toastError(`${error.message}`)
       } else {
-        toastError('Error occurred during signup. Please try again.')
+        toastError('Đã xảy ra lỗi trong quá trình đăng ký. Vui lòng thử lại.')
       }
     },
   })
@@ -113,16 +125,16 @@ export function useAuth() {
     mutationFn: (payload: ChangePassword) => authService.changePassword(payload),
     onSuccess: (response) => {
       if (response.data !== null) {
-        toastSuccess('Change password successful!')
+        toastSuccess('Đổi mật khẩu thành công!')
       } else {
-        toastError('Change password failed! Please try again.')
+        toastError('Đổi mật khẩu thất bại! Vui lòng thử lại.')
       }
     },
     onError: (error: IHttpErrorResponseDto) => {
       if (error.message) {
         toastError(`${error.message}`)
       } else {
-        toastError('Error occurred during changing password. Please try again.')
+        toastError('Đã xảy ra lỗi trong quá trình đổi mật khẩu. Vui lòng thử lại.')
       }
     },
   })
@@ -134,16 +146,16 @@ export function useAuth() {
       if (response.data.userId !== null) {
         sessionStorage.setItem('forgotPasswordUserId', response.data.userId)
         router.push(`/verify-code`)
-        toastSuccess('OTP sent to your email address!')
+        toastSuccess('OTP đã được gửi đến địa chỉ email của bạn!')
       } else {
-        toastError('Request failed! Please try again.')
+        toastError('Yêu cầu thất bại! Vui lòng thử lại.')
       }
     },
     onError: (error: IHttpErrorResponseDto) => {
       if (error.message) {
         toastError(`${error.message}`)
       } else {
-        toastError('Error occurred during the request. Please try again.')
+        toastError('Đã xảy ra lỗi trong quá trình gửi yêu cầu. Vui lòng thử lại.')
       }
     },
   })
@@ -153,16 +165,16 @@ export function useAuth() {
     mutationFn: (userId: string) => authService.resendOtp(userId),
     onSuccess: (response) => {
       if (response.data.userId !== null) {
-        toastSuccess('OTP sent to your email address!')
+        toastSuccess('OTP đã được gửi đến địa chỉ email của bạn!')
       } else {
-        toastError('Request failed! Please try again.')
+        toastError('Yêu cầu thất bại! Vui lòng thử lại.')
       }
     },
     onError: (error: IHttpErrorResponseDto) => {
       if (error.message) {
         toastError(`${error.message}`)
       } else {
-        toastError('Error occurred during the request. Please try again.')
+        toastError('Đã xảy ra lỗi trong quá trình gửi yêu cầu. Vui lòng thử lại.')
       }
     },
   })
@@ -174,17 +186,17 @@ export function useAuth() {
       if (response.data.resetToken) {
         sessionStorage.setItem('resetToken', response.data.resetToken)
         sessionStorage.removeItem('forgotPasswordUserId')
-        toastSuccess('Verification successful! You can now reset your password.')
+        toastSuccess('Xác minh thành công! Bạn có thể đặt lại mật khẩu của mình.')
         router.push('/reset-password')
       } else {
-        toastError('Verification failed! Please try again.')
+        toastError('Xác minh thất bại! Vui lòng thử lại.')
       }
     },
     onError: (error: IHttpErrorResponseDto) => {
       if (error.message) {
         toastError(`${error.message}`)
       } else {
-        toastError('Error occurred during verification. Please try again.')
+        toastError('Đã xảy ra lỗi trong quá trình xác minh. Vui lòng thử lại.')
       }
     },
   })
@@ -194,18 +206,18 @@ export function useAuth() {
     mutationFn: (payload: ResetPassword) => authService.resetPassword(payload),
     onSuccess: (response) => {
       if (response.data !== null) {
-        toastSuccess('Password reset successful! Please log in with your new password.')
+        toastSuccess('Đặt lại mật khẩu thành công! Vui lòng đăng nhập bằng mật khẩu mới của bạn.')
         router.push('/signin')
         localStorage.removeItem('forgotPasswordUserId')
       } else {
-        toastError('Password reset failed! Please try again.')
+        toastError('Đặt lại mật khẩu thất bại! Vui lòng thử lại.')
       }
     },
     onError: (error: IHttpErrorResponseDto) => {
       if (error.message) {
         toastError(`${error.message}`)
       } else {
-        toastError('Error occurred during password reset. Please try again.')
+        toastError('Đã xảy ra lỗi trong quá trình đặt lại mật khẩu. Vui lòng thử lại.')
       }
     },
   })
@@ -220,5 +232,6 @@ export function useAuth() {
     verifyOtp,
     resetPassword,
     signinWithGoogle,
+    googleCalendarAuthenticate,
   }
 }

@@ -8,103 +8,43 @@ export default function Footer() {
         <div>
           <h3 className="text-white font-bold text-xl mb-4">TRIPLY</h3>
           <p className="text-sm leading-relaxed text-gray-400">
-            Explore the world’s hidden treasures, waiting to be discovered with us.
+            Trợ lý du lịch thông minh — giúp bạn khám phá, lên lịch và trải nghiệm Việt Nam theo cách dễ dàng nhất.
           </p>
         </div>
 
         {/* Quick Links */}
         <div>
-          <h4 className="text-white font-semibold mb-4">Quick Links</h4>
+          <h4 className="text-white font-semibold mb-4">Liên kết nhanh</h4>
           <ul className="space-y-2 text-sm">
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Home
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Packages
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Contact Us
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                About Us
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Plan Your Trip
-              </a>
-            </li>
+            <li>Trang chủ</li>
+            <li>Địa điểm nổi bật</li>
+            <li>Chat với Triply AI</li>
+            <li>Lên lịch trình</li>
+            <li>Lịch trình của tôi</li>
           </ul>
         </div>
 
         {/* Destinations */}
         <div>
-          <h4 className="text-white font-semibold mb-4">Destinations</h4>
+          <h4 className="text-white font-semibold mb-4">Địa điểm phổ biến</h4>
           <ul className="space-y-2 text-sm">
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Exotic Beaches
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Cultural Capitals
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Adventure Escapes
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Family Vacations
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Luxury Travel
-              </a>
-            </li>
+            <li>Hồ Chí Minh</li>
+            <li>Hà Nội</li>
+            <li>Đà Nẵng</li>
+            <li>Nha Trang</li>
+            <li>Sa Pa</li>
           </ul>
         </div>
 
         {/* Support */}
         <div>
-          <h4 className="text-white font-semibold mb-4">Support</h4>
+          <h4 className="text-white font-semibold mb-4">Hỗ trợ</h4>
           <ul className="space-y-2 text-sm">
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Help Center
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Anti-discrimination
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Disability Support
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Cancellation Options
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-white transition">
-                Report Neighborhood Concern
-              </a>
-            </li>
+            <li>Trung tâm trợ giúp</li>
+            <li>Liên hệ hỗ trợ</li>
+            <li>Góp ý & phản hồi</li>
+            <li>Điều khoản sử dụng</li>
+            <li>Chính sách bảo mật</li>
           </ul>
         </div>
       </div>
@@ -114,19 +54,14 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className="max-w-7xl mx-auto px-6 flex flex-col gap-6 sm:flex-row justify-between items-center text-sm text-gray-500">
-        <p>© 2024 Triply. All Rights Reserved</p>
+        <p>© 2025 Triply — Đồng hành cùng hành trình khám phá Việt Nam.</p>
+
         <div className="flex flex-wrap gap-4 mt-3 sm:mt-0 items-center justify-center">
-          <a href="#" className="hover:text-white transition">
-            Privacy Policy
-          </a>
+          <span className="hover:text-white transition">Chính sách bảo mật</span>
           <span className="text-gray-600">|</span>
-          <a href="#" className="hover:text-white transition">
-            Terms of Service
-          </a>
+          <span className="hover:text-white transition">Điều khoản</span>
           <span className="text-gray-600">|</span>
-          <a href="#" className="hover:text-white transition">
-            Manage Cookies
-          </a>
+          <span className="hover:text-white transition">Góp ý</span>
         </div>
       </div>
     </footer>

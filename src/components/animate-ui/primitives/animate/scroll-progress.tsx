@@ -74,7 +74,7 @@ function ScrollProgress({ style, mode = 'width', asChild = false, ...props }: Sc
       data-direction={direction}
       data-mode={mode}
       data-global={global}
-      className="fixed top-0 left-0 h-1 bg-gradient-to-r to-violet-primary from-blue-gray z-500 rounded-2xl"
+      className="fixed top-0 left-0 h-1 bg-gradient-to-r to-blue-600 from-blue-200 z-500 rounded-2xl"
       style={{
         ...(mode === 'width' || mode === 'height'
           ? {

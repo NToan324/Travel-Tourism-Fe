@@ -22,7 +22,7 @@ export default function FriendsTrip() {
 
   return (
     <div className="bg-white rounded-3xl shadow p-6 w-full h-fit">
-      <h3 className="font-semibold mb-4 text-gray-800">Friends Trip</h3>
+      <h3 className="font-semibold mb-4 text-gray-800">Bạn cùng chuyến đi</h3>
 
       <div className="space-y-4">
         {friends.map((f, i) => (

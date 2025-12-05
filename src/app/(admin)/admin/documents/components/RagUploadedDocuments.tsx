@@ -158,7 +158,6 @@ export default function RagUploadedDocumentsTable({ documents, title }: RagUploa
         <ConfirmDeleteModal
           open={openDelete}
           onOpenChange={setOpenDelete}
-          filename={selectedDoc.filename}
           onConfirm={() => {
             console.log('XÓA FILE: ', selectedDoc.id)
             setOpenDelete(false)

@@ -7,7 +7,10 @@ export function middleware(req: NextRequest) {
   const publicRoutes = ['/signin', '/signup']
 
   const isProtectedRoute =
-    pathname.startsWith('/admin') || pathname.startsWith('/profile') || pathname.startsWith('/plan')
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/profile') ||
+    pathname.startsWith('/plan') ||
+    pathname.startsWith('/change-password')
 
   if (accessToken && publicRoutes.includes(pathname)) {
     return NextResponse.redirect(new URL('/', req.url))
@@ -23,5 +26,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/signin', '/signup', '/admin/:path*', '/plan/:path*', '/profile/:path*'],
+  matcher: ['/signin', '/signup', '/admin/:path*', '/plan/:path*', '/profile/:path*', '/change-password/:path*'],
 }

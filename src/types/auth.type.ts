@@ -45,3 +45,7 @@ export interface ForgotPasswordResponse {
   userId: string
   expireIn: number
 }
+
+export interface GoogleCalendarAuthenticateResponse {
+  url?: string
+}

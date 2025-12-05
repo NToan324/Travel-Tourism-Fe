@@ -15,7 +15,7 @@ export default function AccommodationCard() {
     <Card className="col-span-2 md:col-span-1">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg font-semibold">
-          <BedDouble className="text-blue-500" size={24} /> Accommodation
+          <BedDouble className="text-blue-500" size={24} /> Nơi lưu trú
         </CardTitle>
       </CardHeader>
 
@@ -26,7 +26,7 @@ export default function AccommodationCard() {
           render={({ field }) => (
             <FormItem className="space-y-1">
               <FormControl>
-                <Input {...field} className="h-12" placeholder="Hotel name" />
+                <Input {...field} className="h-12" placeholder="Tên khách sạn" />
               </FormControl>
               {form.formState.errors.accommodation?.name && (
                 <p className="text-red-500 text-sm">{form.formState.errors.accommodation.name.message}</p>
@@ -41,7 +41,7 @@ export default function AccommodationCard() {
           render={({ field }) => (
             <FormItem className="space-y-1">
               <FormControl>
-                <Input {...field} className="h-12" placeholder="Address" />
+                <Input {...field} className="h-12" placeholder="Địa chỉ" />
               </FormControl>
               {form.formState.errors.accommodation?.address && (
                 <p className="text-red-500 text-sm">{form.formState.errors.accommodation.address.message}</p>
@@ -55,7 +55,7 @@ export default function AccommodationCard() {
           render={({ field }) => (
             <FormItem className="space-y-1">
               <FormControl>
-                <Input {...field} className="h-12" placeholder="Price range" />
+                <Input {...field} className="h-12" placeholder="Khoảng giá" />
               </FormControl>
               {form.formState.errors.accommodation?.price_range && (
                 <p className="text-red-500 text-sm">{form.formState.errors.accommodation.price_range.message}</p>
@@ -69,7 +69,7 @@ export default function AccommodationCard() {
           render={({ field }) => (
             <FormItem className="space-y-1">
               <FormControl>
-                <Textarea {...field} placeholder="Notes" />
+                <Textarea {...field} placeholder="Ghi chú" />
               </FormControl>
             </FormItem>
           )}

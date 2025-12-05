@@ -1,10 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { toastError } from '@/components/main/toastify'
+import { toastError, toastSuccess } from '@/components/main/toastify'
 import { IHttpErrorResponseDto } from '@/http/types/http.response'
 import scheduleService from '@/services/schedule.service'
 import { useScheduleStore } from '@/stores/schedule.store'
-import { SchedulePayload } from '@/types/schedule.type'
+import { GoogleCalendarEventPayload, SchedulePayload } from '@/types/schedule.type'
+import { GoogleCalendarEvent } from '@/utils/formatActivityToEvent'
+
+interface ScheduleProps {
+  onClose: () => void
+}
 
 export const useGetSchedules = () => {
   return useQuery({
@@ -59,8 +64,29 @@ export const useUpdateSchedule = (scheduleId: string) => {
       if (error.message) {
         toastError(error.message)
       } else {
-        toastError('Please try again later!')
+        toastError('Đã xảy ra lỗi! Vui lòng thử lại sau.')
       }
+    },
+  })
+}
+
+export const useCreateCalendarEvent = (props: ScheduleProps) => {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationKey: ['createCalendarEvent'],
+    mutationFn: (data: GoogleCalendarEventPayload) => scheduleService.createCalendarEvent(data),
+    onSuccess: () => {
+      toastSuccess('Đã thêm vào Google Calendar thành công!')
+      props.onClose()
+      queryClient.invalidateQueries({ queryKey: ['scheduleByUserId'] })
+    },
+    onError: (error: IHttpErrorResponseDto) => {
+      if (error.message) {
+        toastError(error.message)
+      } else {
+        toastError('Đã xảy ra lỗi! Vui lòng thử lại sau.')
+      }
+      props.onClose()
     },
   })
 }

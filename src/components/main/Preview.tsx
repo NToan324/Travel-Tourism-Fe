@@ -26,7 +26,7 @@ export default function Preview({ data, className, ItineraryColumn = 2 }: Previe
 
   return (
     <div className={cn('bg-white rounded-3xl shadow p-6 overflow-y-auto', className)}>
-      <h3 className="font-semibold text-lg mb-4 text-gray-800">Schedule Preview</h3>
+      <h3 className="font-semibold text-lg mb-4 text-gray-800">Lịch trình chi tiết</h3>
 
       {/* Cover Image */}
       <div className="relative h-48 w-full bg-gray-100 rounded-2xl mb-5 overflow-hidden">
@@ -55,41 +55,41 @@ export default function Preview({ data, className, ItineraryColumn = 2 }: Previe
 
         <div className="flex items-center gap-2 text-gray-600">
           <IoTimeOutline />
-          <p className="text-sm">Duration: {data.duration_days} days</p>
+          <p className="text-sm">Hành trình: {data.duration_days} ngày</p>
         </div>
       </div>
 
       {/* Weather */}
       <div className="mb-6 bg-blue-50 p-4 rounded-2xl">
-        <h4 className="font-semibold text-sm text-gray-700 mb-2">Weather Summary</h4>
+        <h4 className="font-semibold text-sm text-gray-700 mb-2">Tóm tắt thời tiết</h4>
         <div className="text-sm text-gray-600 flex gap-2">
-          <span>🌤 Avg Temp: {data.weather_summary.avg_temp}°C</span>
+          <span>🌤 Nhiệt độ trung bình: {data.weather_summary.avg_temp}°C</span>
           <span>•</span>
           <span>{data.weather_summary.condition}</span>
         </div>
         {data.weather_summary.notes && (
-          <p className="text-xs text-gray-500 mt-2 italic">Notes: {data.weather_summary.notes}</p>
+          <p className="text-xs text-gray-500 mt-2 italic">Ghi chú: {data.weather_summary.notes}</p>
         )}
       </div>
 
       {/* Accommodation */}
       <div className="mb-6">
-        <h4 className="font-semibold text-sm text-gray-700 mb-2">Accommodation</h4>
+        <h4 className="font-semibold text-base text-gray-700 mb-2">Nơi lưu trú</h4>
 
         <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-2">
           {/* Name */}
-          <p className="font-semibold text-gray-800 text-sm">{data.accommodation.name || 'Name'}</p>
+          <p className="font-semibold text-gray-800 text-sm">{data.accommodation.name || 'Tên nơi lưu trú'}</p>
 
           {/* Address */}
           <p className="text-gray-600 text-xs flex items-center gap-1">
             <MapPin size={12} strokeWidth={1} />
-            {data.accommodation.address || 'Address'}
+            {data.accommodation.address || 'Địa chỉ'}
           </p>
 
           {/* Price */}
           <p className="text-gray-600 text-xs flex items-center gap-1">
             <PiMoneyWavyLight size={12} />
-            {data.accommodation.price_range || 'Price Range'}
+            {data.accommodation.price_range || 'Khoảng giá'}
           </p>
 
           {/* Notes */}
@@ -103,7 +103,7 @@ export default function Preview({ data, className, ItineraryColumn = 2 }: Previe
 
       {/* Itinerary */}
       <div className="mb-6">
-        <h4 className="font-semibold text-sm text-gray-700 mb-2">Itinerary</h4>
+        <h4 className="font-semibold text-base text-gray-700 mb-2">Các hoạt động trong chuyến đi</h4>
 
         {data.itinerary.map((day, index) => (
           <div key={index} className="mb-4">
@@ -114,10 +114,10 @@ export default function Preview({ data, className, ItineraryColumn = 2 }: Previe
                   <div className="flex justify-between items-center gap-2">
                     <p className="text-xs font-bold text-gray-500">{act.type.toUpperCase() || 'Type'}</p>
                     <p className="text-xs text-gray-600 whitespace-nowrap flex items-center gap-1">
-                      {act.time_start || 'Start Time'} <IoIosArrowRoundForward /> {act.time_end || 'End Time'}
+                      {act.time_start || 'Ngày bắt đầu'} <IoIosArrowRoundForward /> {act.time_end || 'Ngày kết thúc'}
                     </p>
                   </div>
-                  <p className="text-sm">{act.description || 'Description'}</p>
+                  <p className="text-sm">{act.description || 'Mô tả'}</p>
                 </div>
               ))}
             </div>
@@ -127,10 +127,10 @@ export default function Preview({ data, className, ItineraryColumn = 2 }: Previe
 
       {/* Tips */}
       <div className="mb-4">
-        <h4 className="font-semibold text-sm text-gray-700 mb-2">Tips</h4>
+        <h4 className="font-semibold text-base text-gray-700 mb-2">Lời khuyên</h4>
         <ul className="list-disc list-inside space-y-1 text-sm text-gray-600">
           {data.tips?.map((tip, i) => (
-            <li key={i}>{tip || 'No Tip'}</li>
+            <li key={i}>{tip || 'Lời khuyên hữu ích khi du lịch'}</li>
           ))}
         </ul>
       </div>

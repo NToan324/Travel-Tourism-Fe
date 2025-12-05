@@ -20,6 +20,11 @@ export default function Header() {
 
   const toggleSidebar = () => setOpenSidebar(!openSidebar)
 
+  const handleLogout = () => {
+    logout()
+    router.push('/home')
+  }
+
   const menuItems = [
     { name: 'Trang chủ', href: '/home', icon: <FiHome /> },
     { name: 'Kế hoạch', href: '/plan', icon: <FiMap />, isAuth: true },
@@ -57,7 +62,7 @@ export default function Header() {
             <div className="relative hidden md:flex items-center gap-3">
               <p className="font-medium">Xin chào, {user.fullName.split(' ').slice(-1)[0]}</p>
               <div className="relative group">
-                <div className="w-12 h-12 rounded-full relative overflow-hidden cursor-pointer">
+                <div className="w-10 h-10 rounded-full relative overflow-hidden cursor-pointer">
                   <Image
                     src={user.avatar || 'https://avatar.iran.liara.run/public'}
                     alt="avatar"
@@ -69,7 +74,7 @@ export default function Header() {
                   className="
                     absolute right-0 mt-3 w-52 p-2 rounded-2xl
                     bg-white/80 backdrop-blur-xl shadow-xl border border-black/10 
-                    opacity-0 scale-95
+                    scale-0 origin-top-right
                     group-hover:opacity-100 group-hover:scale-100
                     transition-all duration-200 z-50
                   "
@@ -80,7 +85,7 @@ export default function Header() {
                   <Link href="/settings">
                     <p className="p-2 rounded-lg hover:bg-blue-100 cursor-pointer">Cài đặt</p>
                   </Link>
-                  <p onClick={logout} className="p-2 rounded-lg hover:bg-blue-100 cursor-pointer text-red-600">
+                  <p onClick={handleLogout} className="p-2 rounded-lg hover:bg-blue-100 cursor-pointer text-red-600">
                     Đăng xuất
                   </p>
                 </div>
@@ -90,7 +95,7 @@ export default function Header() {
             <div className="lg:flex justify-end items-center gap-2 hidden">
               <Link href={'/signin'} className="font-[550] text-sm cursor-pointer">
                 <Button variant="default" className="bg-blue-700 hover:text-white hover:bg-blue-800 rounded-full">
-                  Sign in
+                  Đăng nhập
                 </Button>
               </Link>
               <Link href={'/register'} className="font-[550] text-sm cursor-pointer">
@@ -98,7 +103,7 @@ export default function Header() {
                   variant="outline"
                   className="border-blue-700 text-blue-700 bg-white hover:bg-white/90 hover:text-blue-800 rounded-full"
                 >
-                  Register
+                  Đăng ký
                 </Button>
               </Link>
             </div>
@@ -142,7 +147,7 @@ export default function Header() {
             </div>
             <div>
               <p className="font-semibold text-lg">{user.fullName.split(' ').slice(-1)[0]}</p>
-              <button onClick={logout} className="text-red-600 text-sm hover:underline">
+              <button onClick={handleLogout} className="text-red-600 text-sm hover:underline">
                 Đăng xuất
               </button>
             </div>

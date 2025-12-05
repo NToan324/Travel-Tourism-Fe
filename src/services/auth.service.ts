@@ -3,6 +3,7 @@ import { ApiResponse } from '@/http/types/http.response'
 import {
   ChangePassword,
   ForgotPasswordResponse,
+  GoogleCalendarAuthenticateResponse,
   ResetPassword,
   Signin,
   SigninResponse,
@@ -14,6 +15,13 @@ import {
 class AuthService {
   getMeById = async () => {
     const response = await axios.get<ApiResponse<User>>(`/auth/me`)
+    return response.data
+  }
+
+  googleCalendarAuthenticate = async () => {
+    const response = await axios.get<ApiResponse<GoogleCalendarAuthenticateResponse>>(
+      '/auth/google-calendar/authenticate'
+    )
     return response.data
   }
 
@@ -35,7 +43,7 @@ class AuthService {
   }
 
   changePassword = async (payload: ChangePassword) => {
-    const response = await axios.put<ApiResponse<null>>('/user/change-password', payload)
+    const response = await axios.put<ApiResponse<null>>('/auth/change-password', payload)
     return response.data
   }
 

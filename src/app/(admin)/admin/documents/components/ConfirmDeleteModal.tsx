@@ -1,30 +1,41 @@
+import Loading from '@/components/main/loading'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
 interface ConfirmDeleteModalProps {
   open: boolean
   onOpenChange: (value: boolean) => void
-  filename: string
+  content?: string
+  title?: string
   onConfirm: () => void
+  isPending?: boolean
 }
 
-export function ConfirmDeleteModal({ open, onOpenChange, filename, onConfirm }: ConfirmDeleteModalProps) {
+export function ConfirmDeleteModal({
+  open,
+  onOpenChange,
+  content,
+  title,
+  onConfirm,
+  isPending,
+}: ConfirmDeleteModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Xóa tài liệu?</DialogTitle>
+          <DialogTitle>{title || 'Xóa hội thoại?'}</DialogTitle>
         </DialogHeader>
         <p className="text-gray-700">
-          Bạn có chắc chắn muốn xóa file <b>{filename}</b> không? Hành động này không thể hoàn tác.
+          {content || 'Hành động này không thể hoàn tác. Bạn có chắc chắn muốn xóa hội thoại này không?'}
         </p>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button disabled={isPending} variant="outline" onClick={() => onOpenChange(false)}>
             Hủy
           </Button>
-          <Button variant="destructive" onClick={onConfirm}>
+          <Button disabled={isPending} variant="destructive" onClick={onConfirm}>
             Xóa
+            {isPending && <Loading className="text-white" />}
           </Button>
         </DialogFooter>
       </DialogContent>

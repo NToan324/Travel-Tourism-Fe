@@ -14,13 +14,16 @@ interface ExploreSectionProps {
 export const ExploreSection = ({ exploreInfo }: ExploreSectionProps) => {
   return (
     <section className="min-h-screen flex flex-col justify-between items-center gap-10 py-10 md:py-20 px-10 bg-white">
-      <div className="flex flex-col justify-center items-center gap-4 md:p-20">
+      <div className="flex flex-col justify-center items-center gap-4 md:px-20">
         <div className="relative w-full flex flex-col justify-center items-center">
-          <h2 className="text-[clamp(1.5rem,5vw,3rem)] text-center font-[550]">Discover New Horizons</h2>
-          <p className="text-[clamp(3rem,10vw,12.5rem)] uppercase text-black/5 absolute font-bold">EXPLORE</p>
+          <h2 className="text-[clamp(1.5rem,5vw,3rem)] text-center font-[550]">Khám phá những nơi bạn chưa từng đến</h2>
+          <p className="text-[clamp(3rem,10vw,12.5rem)] uppercase text-black/5 absolute font-bold tracking-wider">
+            Địa Điểm
+          </p>
         </div>
         <p className="mt-7 md:mt-14 w-full md:max-w-3/5 text-center text-black">
-          Embark on unforgettable journeys across the world.
+          Hãy để chúng tôi dẫn bạn đến những điểm đến tuyệt vời mà bạn chưa từng khám phá trước đây, mở rộng chân trời
+          và tầm nhìn của bạn.
         </p>
       </div>
 

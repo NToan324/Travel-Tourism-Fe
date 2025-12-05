@@ -50,7 +50,7 @@ export default function VerifyCode({ userId }: VerifyCodeProps) {
       toastError('Please enter the complete 6-digit code.')
       return
     }
-    mutate({  userId, otp: otpCode })
+    mutate({ userId, otp: otpCode })
   }
 
   const handleResendOtp = () => {
@@ -69,10 +69,10 @@ export default function VerifyCode({ userId }: VerifyCodeProps) {
     <main>
       <div className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] gap-10 w-full px-7 pb-4 lg:px-[120px] lg:pb-20 pt-12">
         <div className="flex flex-col gap-3 justify-between items-center">
-          <p className="text-2xl font-bold text-center">Verify OTP</p>
+          <p className="text-2xl font-bold text-center">Xác thực OTP</p>
           <p className="text-sm text-black/60 text-center">
-            Enter the verification code we’ve sent to your email address <br />
-            to verify your identity and reset your password.
+            Nhập mã xác minh chúng tôi đã gửi đến địa chỉ email của bạn <br />
+            để xác minh danh tính và đặt lại mật khẩu của bạn.
           </p>
         </div>
         <div className="space-y-7 w-full max-w-[320px] md:max-w-[550px] px-[10px]">
@@ -99,16 +99,16 @@ export default function VerifyCode({ userId }: VerifyCodeProps) {
             onClick={() => handleSubmit()}
             className="w-full text-base font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl h-12"
           >
-            Send Code
+            Xác nhận mã
             {isPending && <Loading />}
           </Button>
           {timeLeft > 0 ? (
             <p className="text-sm text-black/60 text-center">
-              You can resend OTP in {formatTimeSecondToMinute(timeLeft)} seconds
+              Bạn có thể gửi lại mã trong {formatTimeSecondToMinute(timeLeft)} giây
             </p>
           ) : (
             <div className="text-sm text-black/60 text-center flex justify-center items-center gap-1">
-              Didn’t receive the code?{' '}
+              Bạn chưa nhận được mã?{' '}
               {isResending ? (
                 <Loading className="text-blue-600 size-4" />
               ) : (

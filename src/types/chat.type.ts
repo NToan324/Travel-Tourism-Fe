@@ -8,6 +8,7 @@ export interface AskQuestion {
 export interface AIResponse {
   message: string
   answer: string | AIScheduleResponse
+  timestamp: string
 }
 
 export interface AIScheduleResponse {
@@ -66,12 +67,17 @@ export interface ChatHistory {
 export interface Message {
   role: MESSAGE_ROLE
   content: string
-  timestamp: string
+  trip_id: string | null
+  trip_details: ScheduleData | null
+  timestamp?: string
   responseType?: RESPONSE_TYPE
-  data?: ScheduleData
 }
 
 export interface ChatMessageBySessionId {
   session_id: string
   messages: Message[]
+}
+
+export interface DeleteChatResponse {
+  sessionId: string
 }

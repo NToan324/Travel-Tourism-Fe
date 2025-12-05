@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { addDays, format } from 'date-fns'
+import { vi } from 'date-fns/locale'
 import { CalendarIcon, MapPin } from 'lucide-react'
 import { useFormContext } from 'react-hook-form'
 
@@ -33,7 +34,7 @@ export default function BasicInformationCard({ className }: BasicInformationCard
     <Card className="col-span-2 md:col-span-1">
       <CardHeader>
         <CardTitle className="text-lg font-semibold flex items-center gap-2">
-          <MapPin className="text-blue-500" size={24} /> Basic Information
+          <MapPin className="text-blue-500" size={24} /> Thông tin cơ bản
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -43,7 +44,7 @@ export default function BasicInformationCard({ className }: BasicInformationCard
             name="location"
             render={({ field }) => (
               <FormItem className="space-y-1">
-                <Label>Destination</Label>
+                <Label>Điểm đến</Label>
                 <FormControl>
                   <Input {...field} className="h-12" placeholder="e.g. Đà Nẵng" />
                 </FormControl>
@@ -59,7 +60,7 @@ export default function BasicInformationCard({ className }: BasicInformationCard
             name="duration_days"
             render={({ field }) => (
               <FormItem className="space-y-1">
-                <Label>Duration (days)</Label>
+                <Label>Thời gian (ngày)</Label>
                 <FormControl>
                   <Input
                     {...field}
@@ -84,17 +85,17 @@ export default function BasicInformationCard({ className }: BasicInformationCard
             name="start_date"
             render={({ field }) => (
               <FormItem className="space-y-1">
-                <Label>Start Date</Label>
+                <Label>Ngày bắt đầu</Label>
                 <FormControl>
                   <Popover>
                     <PopoverTrigger disabled={form.getValues('duration_days') <= 0} asChild>
                       <Button variant="outline" className="w-full justify-start text-left font-normal h-12">
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {field.value ? format(field.value, 'PPP') : <span>Pick date</span>}
+                        {field.value ? format(field.value, 'PPP') : <span>Chọn ngày</span>}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar mode="single" selected={field.value} onSelect={field.onChange} />
+                      <Calendar mode="single" selected={field.value} onSelect={field.onChange} locale={vi} />
                     </PopoverContent>
                   </Popover>
                 </FormControl>
@@ -109,17 +110,17 @@ export default function BasicInformationCard({ className }: BasicInformationCard
             name="end_date"
             render={({ field }) => (
               <FormItem className="space-y-1">
-                <Label>End Date</Label>
+                <Label>Ngày kết thúc</Label>
                 <FormControl>
                   <Popover>
                     <PopoverTrigger disabled={true} asChild>
                       <Button variant="outline" className="w-full justify-start text-left font-normal h-12">
                         <CalendarIcon className="mr-2 h-4 w-4" />
-                        {field.value ? format(field.value, 'PPP') : <span>Pick date</span>}
+                        {field.value ? format(field.value, 'PPP') : <span>Chọn ngày</span>}
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar {...field} mode="single" selected={field.value} />
+                      <Calendar {...field} mode="single" selected={field.value} locale={vi} />
                     </PopoverContent>
                   </Popover>
                 </FormControl>

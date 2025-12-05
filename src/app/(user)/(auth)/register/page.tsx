@@ -46,10 +46,10 @@ export default function page() {
       <div className="flex flex-col justify-center items-center w-full lg:w-1/2 px-8 py-16">
         <div className="w-full max-w-md">
           <h2 className="text-2xl uppercase font-semibold text-center mb-2 leading-10">
-            Create your <br /> Triply account
+            Tạo ngay <br /> tài khoản Triply
           </h2>
           <p className="text-center text-gray-500 mb-8">
-            Let’s get you started on your next adventure! Fill in your details to join Triply.
+            Hãy bắt đầu cuộc phiêu lưu tiếp theo của bạn! Điền thông tin để tham gia Triply.
           </p>
 
           <Form {...form}>
@@ -60,17 +60,17 @@ export default function page() {
                 name="fullName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormControl>
-                      <div className="relative">
+                    <div className="relative">
+                      <FormControl>
                         <FloatingInput
                           id="fullName"
                           className="h-12 rounded-xl"
                           value={field.value}
                           onChange={field.onChange}
                         />
-                        <FloatingLabel htmlFor="fullName">Full Name</FloatingLabel>
-                      </div>
-                    </FormControl>
+                      </FormControl>
+                      <FloatingLabel htmlFor="fullName">Họ và tên</FloatingLabel>
+                    </div>
                     {form.formState.errors.fullName && (
                       <p className="text-red-500 text-sm mt-2">{form.formState.errors.fullName.message}</p>
                     )}
@@ -84,17 +84,17 @@ export default function page() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormControl>
-                      <div className="relative">
+                    <div className="relative">
+                      <FormControl>
                         <FloatingInput
                           id="email"
                           className="h-12 rounded-xl"
                           value={field.value}
                           onChange={field.onChange}
                         />
-                        <FloatingLabel htmlFor="email">Email</FloatingLabel>
-                      </div>
-                    </FormControl>
+                      </FormControl>
+                      <FloatingLabel htmlFor="email">Email</FloatingLabel>
+                    </div>
                     {form.formState.errors.email && (
                       <p className="text-red-500 text-sm mt-2">{form.formState.errors.email.message}</p>
                     )}
@@ -108,8 +108,8 @@ export default function page() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormControl>
-                      <div className="relative">
+                    <div className="relative">
+                      <FormControl>
                         <FloatingInput
                           type={showPassword ? 'text' : 'password'}
                           id="password"
@@ -117,22 +117,22 @@ export default function page() {
                           value={field.value}
                           onChange={field.onChange}
                         />
-                        {showPassword ? (
-                          <LuEyeOff
-                            className="absolute top-[14px] right-3 cursor-pointer text-gray-500"
-                            size={20}
-                            onClick={() => setShowPassword(false)}
-                          />
-                        ) : (
-                          <LuEye
-                            className="absolute top-[14px] right-3 cursor-pointer text-gray-500"
-                            size={20}
-                            onClick={() => setShowPassword(true)}
-                          />
-                        )}
-                        <FloatingLabel htmlFor="password">Password</FloatingLabel>
-                      </div>
-                    </FormControl>
+                      </FormControl>
+                      {showPassword ? (
+                        <LuEyeOff
+                          className="absolute top-[14px] right-3 cursor-pointer text-gray-500"
+                          size={20}
+                          onClick={() => setShowPassword(false)}
+                        />
+                      ) : (
+                        <LuEye
+                          className="absolute top-[14px] right-3 cursor-pointer text-gray-500"
+                          size={20}
+                          onClick={() => setShowPassword(true)}
+                        />
+                      )}
+                      <FloatingLabel htmlFor="password">Mật khẩu</FloatingLabel>
+                    </div>
                     {form.formState.errors.password && (
                       <p className="text-red-500 text-sm mt-2">{form.formState.errors.password.message}</p>
                     )}
@@ -146,8 +146,8 @@ export default function page() {
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormControl>
-                      <div className="relative">
+                    <div className="relative">
+                      <FormControl>
                         <FloatingInput
                           type={showConfirm ? 'text' : 'password'}
                           id="confirmPassword"
@@ -155,22 +155,22 @@ export default function page() {
                           value={field.value}
                           onChange={field.onChange}
                         />
-                        {showConfirm ? (
-                          <LuEyeOff
-                            className="absolute top-[14px] right-3 cursor-pointer text-gray-500"
-                            size={20}
-                            onClick={() => setShowConfirm(false)}
-                          />
-                        ) : (
-                          <LuEye
-                            className="absolute top-[14px] right-3 cursor-pointer text-gray-500"
-                            size={20}
-                            onClick={() => setShowConfirm(true)}
-                          />
-                        )}
-                        <FloatingLabel htmlFor="confirmPassword">Confirm Password</FloatingLabel>
-                      </div>
-                    </FormControl>
+                      </FormControl>
+                      {showConfirm ? (
+                        <LuEyeOff
+                          className="absolute top-[14px] right-3 cursor-pointer text-gray-500"
+                          size={20}
+                          onClick={() => setShowConfirm(false)}
+                        />
+                      ) : (
+                        <LuEye
+                          className="absolute top-[14px] right-3 cursor-pointer text-gray-500"
+                          size={20}
+                          onClick={() => setShowConfirm(true)}
+                        />
+                      )}
+                      <FloatingLabel htmlFor="confirmPassword">Xác nhận mật khẩu</FloatingLabel>
+                    </div>
                     {form.formState.errors.confirmPassword && (
                       <p className="text-red-500 text-sm mt-2">{form.formState.errors.confirmPassword.message}</p>
                     )}
@@ -183,14 +183,14 @@ export default function page() {
                 type="submit"
                 className="w-full text-base font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl h-12"
               >
-                Create Account
+                Tạo tài khoản
                 {isPending && <Loading className="text-white" />}
               </Button>
 
               <p className="text-center text-sm mt-6 text-gray-500">
-                Already have an account?
+                Bạn đã có tài khoản?
                 <Link href="/signin" className="text-blue-600 ml-1 hover:underline">
-                  Sign in
+                  Đăng nhập
                 </Link>
               </p>
             </form>

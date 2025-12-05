@@ -7,6 +7,7 @@ import Lottie from 'lottie-react'
 
 import Preview from '@/components/main/Preview'
 import { MESSAGE_ROLE, RESPONSE_TYPE } from '@/constant'
+import { useAuthStore } from '@/stores/auth.store'
 import { Message } from '@/types/chat.type'
 import { formatDateRelative } from '@/utils/helpers'
 import ReactMarkdownTemplate from '@/utils/reactMarkdown'
@@ -16,6 +17,7 @@ interface ChatMessagesProps {
 }
 
 export default function ChatMessages({ messages }: ChatMessagesProps) {
+  const user = useAuthStore((state) => state.user)
   useEffect(() => {
     const chatContainer = document.getElementById('chat-session')
 
@@ -52,18 +54,23 @@ export default function ChatMessages({ messages }: ChatMessagesProps) {
                   </div>
                 )}
               </div>
-              {msg?.data && <Preview data={msg.data} />}
+              {msg?.trip_details && <Preview data={msg.trip_details} />}
             </div>
             <div
               className={`${msg.role === MESSAGE_ROLE.HUMAN ? '' : 'flex-row-reverse'} flex justify-end items-center gap-4`}
             >
-              <p className="text-xs">{formatDateRelative(msg.timestamp)}</p>
+              <p className="text-xs">{msg.timestamp ? formatDateRelative(msg.timestamp) : ''}</p>
 
-              <div className="relative md:w-10 md:h-10 h-8 w-8 rounded-full border">
+              <div className="relative md:w-10 md:h-10 h-8 w-8 rounded-full border overflow-hidden">
                 <Image
-                  src="https://avatar.iran.liara.run/public"
-                  alt="user"
+                  src={
+                    msg.role === MESSAGE_ROLE.HUMAN
+                      ? user?.avatar || 'https://avatar.iran.liara.run/public'
+                      : 'https://avatar.iran.liara.run/public'
+                  }
+                  alt={msg.role === MESSAGE_ROLE.HUMAN ? 'user avatar' : 'ai avatar'}
                   className="absolute border-black/20"
+                  objectFit="cover"
                   fill
                 />
               </div>
