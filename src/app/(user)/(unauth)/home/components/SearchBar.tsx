@@ -25,7 +25,7 @@ export const SearchBar = () => {
           <MdFastfood className="text-orange-600" size={18} />
         </div>
         <div className="flex text-black flex-col justify-center items-start gap-1">
-          <p className="font-[550] text-lg">Thức ăn</p>
+          <p className="font-[550] text-lg">Món ăn</p>
           <input
             type="text"
             placeholder="Nhập món ăn yêu thích của bạn"

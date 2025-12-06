@@ -7,11 +7,13 @@ import TodoPlanCard from '@/app/(user)/(unauth)/plan/overview/TodoPlan'
 import TourCard from '@/app/(user)/(unauth)/plan/overview/TourCard'
 import UpcomingTourList from '@/app/(user)/(unauth)/plan/overview/UpcomingTourList'
 import { TripDetailDialog } from '@/app/(user)/(unauth)/plan/schedules/TripDetailDialog'
+import TodoPlanCardSkeleton from '@/components/skeleton/TodoPlanCardSkeleton'
 import TourCardSkeleton from '@/components/skeleton/TourCardSkeleton'
 import UpcomingTourListSkeleton from '@/components/skeleton/UpcomingTourListSkeleton'
 import { Button } from '@/components/ui/button'
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel'
 import { useAuth } from '@/hooks/useAuth'
+import { useGetPlans } from '@/hooks/usePlan'
 import { useCreateCalendarEvent, useGetScheduleByUserId } from '@/hooks/useSchedule'
 import { ScheduleResponse } from '@/types/schedule.type'
 import { convertTripToGoogleEvents } from '@/utils/formatActivityToEvent'
@@ -23,6 +25,7 @@ const Overview = () => {
 
   const { data: schedulesByUser, isPending: isPendingSchedulesByUser } = useGetScheduleByUserId()
   const { mutateAsync: googleCalendarAuthenticate } = useAuth().googleCalendarAuthenticate
+  const { data: plans, isPending: isPendingPlans } = useGetPlans()
   const { mutate: createCalendarEvent, isPending: isPendingCreateCalendarEvent } = useCreateCalendarEvent({
     onClose: () => {
       setSelectedSchedule(null)
@@ -80,7 +83,8 @@ const Overview = () => {
         ) : null}
       </div>
       <div className="flex flex-col md:flex-row lg:flex-col gap-8 w-full lg:max-w-[300px]">
-        <TodoPlanCard />
+        {isPendingPlans || !plans ? <TodoPlanCardSkeleton /> : <TodoPlanCard plans={plans.data || []} />}
+
         <div className="bg-blue-500 text-white rounded-3xl p-6 w-full h-fit text-left">
           <h3 className="font-semibold text-lg mb-2">Chuyến đi tiếp theo</h3>
           <p className="text-sm opacity-90">{schedulesByUser?.data.docs[0]?.location || 'Địa điểm'}</p>

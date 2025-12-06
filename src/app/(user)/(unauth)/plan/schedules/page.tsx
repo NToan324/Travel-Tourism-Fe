@@ -15,7 +15,6 @@ import { TripDetailDialog } from '@/app/(user)/(unauth)/plan/schedules/TripDetai
 import { PlanLayout } from '@/components/layout/plan'
 import PaginationCustom from '@/components/main/paginationCustom'
 import Search from '@/components/main/search'
-import { toastSuccess } from '@/components/main/toastify'
 import { Calendar } from '@/components/ui/calendar'
 import { CircularProgress } from '@/components/ui/circle-progress'
 import { useAuth } from '@/hooks/useAuth'
@@ -62,9 +61,7 @@ export default function ScheduleListPage() {
     setSelectedSchedule(schedule._id)
     const checkHasToken = await googleCalendarAuthenticate()
     if (checkHasToken.data?.url) {
-      window.open(checkHasToken.data.url)
-      createCalendarEvent({ schedule_id: schedule._id, payload: payload })
-      toastSuccess('Added to Google Calendar successfully!')
+      window.location.href = checkHasToken.data.url
     } else {
       createCalendarEvent({ schedule_id: schedule._id, payload: payload })
     }
