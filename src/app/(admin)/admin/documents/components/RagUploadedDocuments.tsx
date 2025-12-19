@@ -2,166 +2,189 @@
 
 import { useState } from 'react'
 import { ConfirmDeleteModal } from '@admin/admin/documents/components/ConfirmDeleteModal'
-import { ViewDocumentModal } from '@admin/admin/documents/components/ViewDocumentModal'
-import { Download, Eye, Trash } from 'lucide-react'
+import { DialogUploadDocument } from '@admin/admin/documents/components/RagUploadDocumentDialogForm'
+import { Download, RefreshCcw, Trash } from 'lucide-react'
 
+import Loading from '@/components/main/loading'
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { convertStringToDate } from '@/utils/helpers'
+import { DOCUMENT_STATUS } from '@/constant'
+import { useDesyncKnowledgeDocument, useSyncKnowledgeDocument } from '@/hooks/useKnowledge'
+import { KnowledgeDocumentResponse } from '@/types/knowledge.type'
+import { convertByteToMB, convertStringToDate } from '@/utils/helpers'
 
 interface RagUploadedDocumentsProps {
   title: string
-  documents: {
-    id: string
-    filename: string
-    fileType: string
-    uploadedBy: string
-    uploaderAvatar?: string
-    size: string
-    status: 'indexed' | 'pending' | 'failed' | string
-    date: string
-  }[]
+  documents: KnowledgeDocumentResponse[]
+  isPending: boolean
 }
 
-export default function RagUploadedDocumentsTable({ documents, title }: RagUploadedDocumentsProps) {
+export default function RagUploadedDocumentsTable({ documents, isPending }: RagUploadedDocumentsProps) {
   const [search, setSearch] = useState('')
-  const [openView, setOpenView] = useState(false)
-  const [openDelete, setOpenDelete] = useState(false)
+  const [documentId, setDocumentId] = useState<string | null>(null)
+  const [desyncDocument, setDesyncDocument] = useState<KnowledgeDocumentResponse | null>(null)
+  const [openUploadDialog, setOpenUploadDialog] = useState(false)
+  const filteredDocs = documents?.filter((doc) => doc.file_name.toLowerCase().includes(search.toLowerCase()))
 
-  const [selectedDoc, setSelectedDoc] = useState<any>(null)
+  const { mutate, isPending: isSyncing } = useSyncKnowledgeDocument()
+  const { mutate: desyncMutate, isPending: isDesyncing } = useDesyncKnowledgeDocument()
 
-  const filteredDocs = documents.filter((doc) => doc.filename.toLowerCase().includes(search.toLowerCase()))
-
-  function downloadDocument(url: string, filename: string) {
+  function downloadDocument(url: string, name: string) {
     const link = document.createElement('a')
     link.href = url
-    link.download = filename
+    link.download = name
     link.click()
   }
+
+  const handleSyncDocument = (id: string) => {
+    setDocumentId(id)
+    mutate(id)
+  }
+
+  const handleDesyncDocument = (id: string) => {
+    desyncMutate(id, {
+      onSuccess: () => {
+        setDesyncDocument(null)
+      },
+    })
+  }
+
   return (
     <div className="">
-      {/* HEADER */}
       <div className="flex justify-between items-center pb-4">
-        <div className="flex justify-start items-center pl-4">
-          <p className="text-lg font-semibold text-gray-700">{title}</p>
-        </div>
-
         <Input
           placeholder="Tìm kiếm tên tài liệu"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="rounded-xl h-12 w-[250px]"
         />
+        <DialogUploadDocument open={openUploadDialog} setOpen={setOpenUploadDialog} />
       </div>
-
       {/* TABLE */}
       <Table>
         <TableHeader>
           <TableRow>
             <TableHead>Số thứ tự</TableHead>
             <TableHead>Tên file</TableHead>
-            <TableHead>Người upload</TableHead>
             <TableHead>Kích thước</TableHead>
             <TableHead>Trạng thái</TableHead>
             <TableHead>Ngày</TableHead>
-            <TableHead className="text-center">Action</TableHead>
+            <TableHead className="text-center">Thao tác</TableHead>
           </TableRow>
         </TableHeader>
 
         <TableBody>
-          {filteredDocs.map((doc) => (
-            <TableRow key={doc.id}>
-              {/* ID */}
-              <TableCell>#{doc.id}</TableCell>
-
-              {/* File name + Type */}
-              <TableCell>
-                <div className="flex gap-2 items-center">
-                  <p>{doc.filename}</p>
-                  <span className="text-xs px-2 py-1 rounded-md bg-gray-100 text-gray-600">{doc.fileType}</span>
-                </div>
-              </TableCell>
-
-              {/* Uploaded by */}
-              <TableCell>
-                <div className="flex items-center gap-3">
-                  <span>{doc.uploadedBy}</span>
-                </div>
-              </TableCell>
-
-              {/* Size */}
-              <TableCell>{doc.size}</TableCell>
-
-              {/* Status */}
-              <TableCell>
-                {doc.status === 'indexed' && (
-                  <span className="px-4 py-2 rounded-full bg-green-100 text-green-700 text-sm font-medium">Active</span>
-                )}
-                {doc.status === 'pending' && (
-                  <span className="px-4 py-2 rounded-full bg-yellow-100 text-yellow-700 text-sm font-medium">
-                    Pending
-                  </span>
-                )}
-                {doc.status === 'failed' && (
-                  <span className="px-4 py-2 rounded-full bg-red-100 text-red-700 text-sm font-medium">Failed</span>
-                )}
-              </TableCell>
-
-              {/* Date */}
-              <TableCell className="text-gray-600">{convertStringToDate(doc.date)}</TableCell>
-
-              {/* Action buttons */}
-              <TableCell className="text-center">
-                <div className="flex gap-2 justify-center">
-                  <button
-                    className="flex items-center justify-center w-9 h-9 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-xl transition"
-                    onClick={() => {
-                      setSelectedDoc(doc)
-                      setOpenView(true)
-                    }}
-                  >
-                    <Eye size={18} />
-                  </button>
-
-                  <button
-                    className="flex items-center justify-center w-9 h-9 bg-green-50 hover:bg-green-100 text-green-600 rounded-xl transition"
-                    onClick={() => downloadDocument(doc.filename, doc.filename)}
-                  >
-                    <Download size={18} />
-                  </button>
-
-                  <button
-                    className="flex items-center justify-center w-9 h-9 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl transition"
-                    onClick={() => {
-                      setSelectedDoc(doc)
-                      setOpenDelete(true)
-                    }}
-                  >
-                    <Trash size={18} />
-                  </button>
+          {isPending || !documents ? (
+            <TableRow>
+              <TableCell colSpan={6} className="text-center py-10">
+                <div className="w-full flex justify-center">
+                  <Loading className="text-blue-500" />
                 </div>
               </TableCell>
             </TableRow>
-          ))}
+          ) : filteredDocs.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={6} className="text-center py-10">
+                Không tìm thấy tài liệu.
+              </TableCell>
+            </TableRow>
+          ) : (
+            filteredDocs.map((doc, index) => (
+              <TableRow key={doc._id}>
+                {/* ID */}
+                <TableCell>{index + 1}</TableCell>
+
+                {/* File name + Type */}
+                <TableCell>
+                  <div className="flex gap-2 items-center">
+                    <p>{doc.file_name}</p>
+                    <span className="text-xs px-2 py-1 rounded-md bg-gray-100 text-gray-600">
+                      {doc.type.split('')[0].toUpperCase() + doc.type.slice(1)}
+                    </span>
+                  </div>
+                </TableCell>
+
+                {/* Size */}
+                <TableCell>{convertByteToMB(doc.size)} MB</TableCell>
+
+                {/* Status */}
+                {documentId === doc._id && isSyncing ? (
+                  <TableCell>
+                    <span className="px-4 py-2 rounded-full bg-yellow-100 text-yellow-700 text-sm font-medium">
+                      Đang đồng bộ
+                    </span>
+                  </TableCell>
+                ) : (
+                  <TableCell>
+                    {doc.status === DOCUMENT_STATUS.UPLOADED && (
+                      <span className="px-4 py-2 rounded-full bg-green-100 text-green-700 text-sm font-medium">
+                        Đã tải lên
+                      </span>
+                    )}
+                    {doc.status === DOCUMENT_STATUS.SYNCING && (
+                      <span className="px-4 py-2 rounded-full bg-yellow-100 text-yellow-700 text-sm font-medium">
+                        Đang đồng bộ
+                      </span>
+                    )}
+                    {doc.status === DOCUMENT_STATUS.SYNCED && (
+                      <span className="px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-medium">
+                        Đã đồng bộ
+                      </span>
+                    )}
+                    {doc.status === DOCUMENT_STATUS.ERROR && (
+                      <span className="px-4 py-2 rounded-full bg-red-100 text-red-700 text-sm font-medium">
+                        Lỗi tải lên
+                      </span>
+                    )}
+                  </TableCell>
+                )}
+
+                {/* Date */}
+                <TableCell className="text-gray-600">{convertStringToDate(doc.updatedAt)}</TableCell>
+
+                {/* Action buttons */}
+                <TableCell className="text-center">
+                  <div className="flex gap-2 justify-center">
+                    <Button
+                      disabled={(isSyncing && documentId === doc._id) || doc.status === DOCUMENT_STATUS.SYNCED}
+                      className="flex items-center justify-center w-9 h-9 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-xl transition"
+                      onClick={() => handleSyncDocument(doc._id)}
+                    >
+                      {isSyncing && documentId === doc._id ? (
+                        <Loading className="text-blue-600 size-4" />
+                      ) : (
+                        <RefreshCcw size={16} />
+                      )}
+                    </Button>
+                    <Button
+                      className="flex items-center justify-center w-9 h-9 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl transition"
+                      onClick={() => setDesyncDocument(doc)}
+                    >
+                      <Trash size={18} />
+                    </Button>
+                    <Button
+                      className="flex items-center justify-center w-9 h-9 bg-green-50 hover:bg-green-100 text-green-600 rounded-xl transition"
+                      onClick={() => downloadDocument(doc.url, doc.file_name)}
+                    >
+                      <Download size={18} />
+                    </Button>
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))
+          )}
         </TableBody>
       </Table>
-      {selectedDoc && (
-        <ViewDocumentModal
-          open={openView}
-          onOpenChange={setOpenView}
-          filename={selectedDoc.filename}
-          url={selectedDoc.url}
-        />
-      )}
 
-      {selectedDoc && (
+      {desyncDocument && (
         <ConfirmDeleteModal
-          open={openDelete}
-          onOpenChange={setOpenDelete}
-          onConfirm={() => {
-            console.log('XÓA FILE: ', selectedDoc.id)
-            setOpenDelete(false)
-          }}
+          open={Boolean(desyncDocument)}
+          onOpenChange={() => setDesyncDocument(null)}
+          onConfirm={() => handleDesyncDocument(desyncDocument._id)}
+          title="Loại bỏ tài liệu"
+          content="Tài liệu này sẽ bị loại khỏi hệ thống tri thức và không còn được sử dụng cho quá trình truy vấn AI. Tệp gốc vẫn được giữ nguyên. Bạn có chắc chắn muốn tiếp tục?"
+          isPending={isDesyncing}
         />
       )}
     </div>

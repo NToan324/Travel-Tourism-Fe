@@ -4,20 +4,20 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 
 interface ConfirmDeleteModalProps {
   open: boolean
-  onOpenChange: (value: boolean) => void
   content?: string
   title?: string
-  onConfirm: () => void
   isPending?: boolean
+  onOpenChange: (value: boolean) => void
+  onConfirm: () => void
 }
 
 export function ConfirmDeleteModal({
   open,
-  onOpenChange,
   content,
   title,
-  onConfirm,
   isPending,
+  onOpenChange,
+  onConfirm,
 }: ConfirmDeleteModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

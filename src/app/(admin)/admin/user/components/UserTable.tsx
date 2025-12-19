@@ -1,65 +1,66 @@
 'use client'
 
 import { useState } from 'react'
-import CreateKnowledgeModal from '@admin/admin/rag-data/components/CreateKnowledgeModal'
-import { Edit, FileText, Plus, RefreshCcw } from 'lucide-react'
+import CreateUserModal from '@admin/admin/user/components/CreateUserModal'
+import { Edit, Lock, Plus, RefreshCcw } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { convertStringToDate } from '@/utils/helpers'
 
-const mockData = [
+const mockUsers = [
   {
-    id: 'k001',
-    name: 'Khóa học huấn luyện AI',
-    desc: 'Hữu ích khi bạn muốn trả lời các câu hỏi liên quan đến Khóa học huấn luyện AI',
-    createdBy: 'Vincent Le',
-    updatedAt: '2024-09-22 20:40:07',
-    status: 'Đã cập nhật',
+    id: 'u001',
+    name: 'Nguyễn Văn A',
+    email: 'vana@gmail.com',
+    role: 'Admin',
+    createdAt: '2024-09-22 20:40:07',
+    status: 'Hoạt động',
     active: true,
   },
   {
-    id: 'k002',
-    name: 'Khóa học Tiktok Marketing',
-    desc: 'Hữu ích khi bạn muốn trả lời các câu hỏi liên quan đến Khóa học Tiktok Marketing',
-    createdBy: 'Vincent Le',
-    updatedAt: '2024-09-22 20:39:46',
-    status: 'Đã cập nhật',
-    active: true,
+    id: 'u002',
+    name: 'Trần Thị B',
+    email: 'thib@gmail.com',
+    role: 'User',
+    createdAt: '2024-09-22 20:39:46',
+    status: 'Bị khóa',
+    active: false,
   },
 ]
 
-const documentsFromDatabase = [
-  { id: '001', filename: 'hanoi-food.pdf' },
-  { id: '002', filename: 'danang-tour-guide.pdf' },
-  { id: '003', filename: 'vietnam-streetfood.txt' },
-]
+interface UserTableProps {
+  onSelect: (item: (typeof mockUsers)[0]) => void
+}
 
-export default function RagKnowledgeTable({ onSelect }: any) {
+export default function UserTable({ onSelect }: UserTableProps) {
   const [search, setSearch] = useState('')
   const [openCreateModal, setOpenCreateModal] = useState(false)
 
-  const filtered = mockData.filter((item) => item.name.toLowerCase().includes(search.toLowerCase()))
+  const filtered = mockUsers.filter(
+    (item) =>
+      item.name.toLowerCase().includes(search.toLowerCase()) || item.email.toLowerCase().includes(search.toLowerCase())
+  )
 
-  const handleCreateKnowledge = (data: any) => {
-    console.log('📌 Knowledge vừa tạo:', data)
+  const handleCreateUser = (data: (typeof mockUsers)[0]) => {
+    console.log('👤 User mới:', data)
   }
 
   return (
     <div className="p-4 bg-white border rounded-2xl shadow space-y-4">
-      {/* Thanh tìm kiếm + nút tạo */}
       <div className="flex justify-between items-center">
         <Input
           className="w-[300px] h-[42px] rounded-xl"
-          placeholder="Tìm kiếm theo tên"
+          placeholder="Tìm theo tên hoặc email"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
         <Button className="bg-blue-600 hover:bg-blue-700" onClick={() => setOpenCreateModal(true)}>
           <Plus size={18} className="mr-2" />
-          Tạo mới
+          Thêm người dùng
         </Button>
       </div>
 
@@ -68,9 +69,9 @@ export default function RagKnowledgeTable({ onSelect }: any) {
         <TableHeader>
           <TableRow>
             <TableHead>Tên</TableHead>
-            <TableHead>Mô tả</TableHead>
-            <TableHead>Người tạo</TableHead>
-            <TableHead>Cập nhật lúc</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead>Vai trò</TableHead>
+            <TableHead>Ngày tạo</TableHead>
             <TableHead>Trạng thái</TableHead>
             <TableHead>Kích hoạt</TableHead>
             <TableHead className="text-right">Thao tác</TableHead>
@@ -81,13 +82,19 @@ export default function RagKnowledgeTable({ onSelect }: any) {
           {filtered.map((item) => (
             <TableRow key={item.id} onClick={() => onSelect(item)} className="cursor-pointer">
               <TableCell className="font-medium">{item.name}</TableCell>
-              <TableCell className="text-gray-600 whitespace-pre-wrap break-words break-all max-w-[200px]">
-                {item.desc}
-              </TableCell>
-              <TableCell>{item.createdBy}</TableCell>
-              <TableCell>{item.updatedAt}</TableCell>
+              <TableCell>{item.email}</TableCell>
               <TableCell>
-                <span className="px-3 py-1 text-xs rounded-full bg-yellow-100 text-yellow-600">{item.status}</span>
+                <span className="px-3 py-1 text-xs rounded-full bg-blue-100 text-blue-600">{item.role}</span>
+              </TableCell>
+              <TableCell>{convertStringToDate(item.createdAt)}</TableCell>
+              <TableCell>
+                <span
+                  className={`px-3 py-1 text-xs rounded-full ${
+                    item.active ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'
+                  }`}
+                >
+                  {item.status}
+                </span>
               </TableCell>
               <TableCell>
                 <Switch checked={item.active} />
@@ -95,14 +102,18 @@ export default function RagKnowledgeTable({ onSelect }: any) {
               <TableCell>
                 <div className="flex justify-end gap-2">
                   <TooltipProvider>
-                    {/* Thêm tài liệu */}
+                    {/* Reset password */}
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white px-3">
-                          <FileText size={16} className="mr-1" /> Thêm
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-purple-400 text-purple-600 hover:bg-purple-50"
+                        >
+                          <RefreshCcw size={16} />
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent>Thêm tài liệu vào bộ kiến thức</TooltipContent>
+                      <TooltipContent>Reset mật khẩu</TooltipContent>
                     </Tooltip>
 
                     {/* Edit */}
@@ -116,21 +127,17 @@ export default function RagKnowledgeTable({ onSelect }: any) {
                           <Edit size={16} />
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent>Chỉnh sửa chủ đề</TooltipContent>
+                      <TooltipContent>Chỉnh sửa</TooltipContent>
                     </Tooltip>
 
-                    {/* Refresh / Re-index */}
+                    {/* Lock */}
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="border-purple-400 text-purple-600 hover:bg-purple-50"
-                        >
-                          <RefreshCcw size={16} />
+                        <Button size="sm" variant="outline" className="border-red-400 text-red-600 hover:bg-red-50">
+                          <Lock size={16} />
                         </Button>
                       </TooltipTrigger>
-                      <TooltipContent>Tái lập chỉ mục (Re-index)</TooltipContent>
+                      <TooltipContent>Khóa tài khoản</TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
                 </div>
@@ -139,13 +146,9 @@ export default function RagKnowledgeTable({ onSelect }: any) {
           ))}
         </TableBody>
       </Table>
+
       {openCreateModal && (
-        <CreateKnowledgeModal
-          open={openCreateModal}
-          onOpenChange={setOpenCreateModal}
-          onConfirm={handleCreateKnowledge}
-          documents={documentsFromDatabase} // lấy từ API hoặc mock
-        />
+        <CreateUserModal open={openCreateModal} onOpenChange={setOpenCreateModal} onConfirm={handleCreateUser} />
       )}
     </div>
   )

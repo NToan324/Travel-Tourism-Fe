@@ -8,7 +8,7 @@ export enum MESSAGE_ROLE {
   HUMAN = 'human',
 }
 
-export enum PLACE {
+export enum TOPIC {
   ATTRACTION = 'Attraction',
   FOOD = 'Food',
   FESTIVAL = 'Festival',
@@ -16,10 +16,19 @@ export enum PLACE {
   GENERAL = 'General',
   TIPS = 'Tips',
   TRANSPORT = 'Transport',
+  PLAN = 'Plan',
+  RESTAURANT = 'Restaurant',
 }
 
 export enum RESPONSE_TYPE {
   LOADING = 'loading',
   ERROR = 'error',
   SUCCESS = 'success',
+}
+
+export enum DOCUMENT_STATUS {
+  UPLOADED = 'uploaded',
+  SYNCING = 'syncing',
+  SYNCED = 'synced',
+  ERROR = 'error',
 }

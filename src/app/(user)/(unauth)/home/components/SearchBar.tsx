@@ -48,7 +48,7 @@ export const SearchBar = () => {
         </div>
       </div>
 
-      <Button className="rounded-full bg-blue-300 md:bg-blue-600 hover:bg-blue-700 md:w-1/4 w-full h-full flex justify-between px-2 items-center gap-2">
+      <Button className="rounded-full bg-blue-600 md:bg-blue-600 hover:bg-blue-700 md:w-1/4 w-full h-full flex justify-between px-2 items-center gap-2">
         <span className="ml-4">Tìm cuộc phiêu lưu của tôi</span>
         <div className="bg-white rounded-full w-10 h-10 flex justify-center items-center">
           <FiSearch className="text-black" size={20} />

@@ -26,7 +26,7 @@ export interface Session {
   title: string
   content: string
   images: string[]
-  _id: string
+  _id?: string
 }
 
 export interface Image {

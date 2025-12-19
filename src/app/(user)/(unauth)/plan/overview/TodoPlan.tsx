@@ -58,9 +58,9 @@ export default function TodoPlanCard({ plans }: TodoPlanCardProps) {
               className="flex items-center gap-3 cursor-pointer group"
             >
               {todo.is_completed ? (
-                <CheckCircle className="text-blue-500" size={20} />
+                <CheckCircle className="text-blue-500 shrink-0" size={20} />
               ) : (
-                <Circle className="text-gray-400 group-hover:text-blue-400" size={20} />
+                <Circle className="text-gray-400 group-hover:text-blue-400 shrink-0" size={20} />
               )}
               <span
                 className={`transition-all line-clamp-2 ${todo.is_completed ? 'line-through text-gray-400' : 'text-gray-700'}`}

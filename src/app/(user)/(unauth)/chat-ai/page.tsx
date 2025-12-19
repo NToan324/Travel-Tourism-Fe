@@ -33,6 +33,7 @@ export default function AIChatPage() {
   const [scheduleMode, setScheduleMode] = useState(false)
   const [file, setFile] = useState<File | null>(null)
   const [input, setInput] = useState('')
+  const abortControllerRef = useRef<AbortController | null>(null)
 
   const { data: chatHistory, fetchNextPage, hasNextPage, isFetchingNextPage, isPending } = useInfinteGetChatHistory()
   const { mutate: getSessionById } = useGetChatBySessionId()
@@ -84,69 +85,101 @@ export default function AIChatPage() {
   const { mutateAsync: createSchedule, isPending: isCreatingSchedule } = useCreateSchedule()
 
   const handleSend = async () => {
-    if (!input.trim()) return
+    try {
+      if (abortControllerRef.current) {
+        console.log('Aborting previous request')
+        abortControllerRef.current.abort()
+        setActiveSession((prev) => {
+          const messagesWithoutLoading =
+            prev.messages?.filter((msg) => msg.responseType !== RESPONSE_TYPE.LOADING) || []
+          return {
+            ...prev,
+            messages: messagesWithoutLoading,
+          }
+        })
+        abortControllerRef.current = null
+        setInput('')
+        return
+      }
 
-    const userMsg: Message = {
-      role: MESSAGE_ROLE.HUMAN,
-      content: input,
-      timestamp: new Date().toISOString(),
-      trip_id: null,
-      trip_details: null,
+      if (!input.trim()) return
+
+      const controler = new AbortController()
+      abortControllerRef.current = controler
+
+      const userMsg: Message = {
+        role: MESSAGE_ROLE.HUMAN,
+        content: input,
+        timestamp: new Date().toISOString(),
+        trip_id: null,
+        trip_details: null,
+      }
+      const updatedSession = {
+        ...activeSession,
+        messages: [...activeSession.messages!, userMsg],
+      }
+
+      setInput('')
+
+      const loadingMsg: Message = {
+        role: MESSAGE_ROLE.AI,
+        content: 'Bạn chờ xíu nha, tôi đang tìm kiếm thông tin cho bạn đây!',
+        responseType: RESPONSE_TYPE.LOADING,
+        trip_id: null,
+        trip_details: null,
+      }
+
+      const sessionWithLoading = {
+        ...updatedSession,
+        messages: [...updatedSession.messages, loadingMsg],
+      }
+
+      setActiveSession(sessionWithLoading)
+
+      router.replace(`/chat-ai?${activeSession.session_id || uuid}`)
+
+      let response
+
+      if (scheduleMode) {
+        response = await createSchedule({
+          session_id: activeSession.session_id || uuid,
+          message: userMsg.content,
+          signal: controler.signal,
+        })
+      } else {
+        response = await askQuestion({
+          session_id: activeSession.session_id || uuid,
+          message: userMsg.content,
+          signal: controler.signal,
+        })
+      }
+
+      const normalized = normalizeResponse(response.answer)
+
+      const scheduleData: ScheduleData | undefined = normalized.data
+      const timestamp = response.timestamp
+      response = normalized.message
+
+      const finalReply: Message = {
+        role: MESSAGE_ROLE.AI,
+        content: response,
+        timestamp: timestamp,
+        trip_id: scheduleData ? scheduleData.trip_id : null,
+        trip_details: scheduleData || null,
+      }
+
+      const messagesWithoutLoading = sessionWithLoading.messages.slice(0, -1)
+      const sessionWithReply = {
+        ...sessionWithLoading,
+        messages: [...messagesWithoutLoading, finalReply],
+        session_id: activeSession.session_id || uuid,
+      }
+
+      abortControllerRef.current = null
+      setActiveSession(sessionWithReply)
+    } catch (error) {
+      console.log('error', error)
     }
-    const updatedSession = {
-      ...activeSession,
-      messages: [...activeSession.messages!, userMsg],
-    }
-
-    setInput('')
-
-    const loadingMsg: Message = {
-      role: MESSAGE_ROLE.AI,
-      content: 'Bạn chờ xíu nha, tôi đang tìm kiếm thông tin cho bạn đây!',
-      responseType: RESPONSE_TYPE.LOADING,
-      trip_id: null,
-      trip_details: null,
-    }
-
-    const sessionWithLoading = {
-      ...updatedSession,
-      messages: [...updatedSession.messages, loadingMsg],
-    }
-
-    setActiveSession(sessionWithLoading)
-
-    router.replace(`/chat-ai?${activeSession.session_id || uuid}`)
-
-    let response
-
-    if (scheduleMode) {
-      response = await createSchedule({ session_id: activeSession.session_id || uuid, message: userMsg.content })
-    } else {
-      response = await askQuestion({ session_id: activeSession.session_id || uuid, message: userMsg.content })
-    }
-
-    const normalized = normalizeResponse(response.answer)
-
-    const scheduleData: ScheduleData | undefined = normalized.data
-    const timestamp = response.timestamp
-    response = normalized.message
-
-    const finalReply: Message = {
-      role: MESSAGE_ROLE.AI,
-      content: response,
-      timestamp: timestamp,
-      trip_id: scheduleData ? scheduleData.trip_id : null,
-      trip_details: scheduleData || null,
-    }
-
-    const messagesWithoutLoading = sessionWithLoading.messages.slice(0, -1)
-    const sessionWithReply = {
-      ...sessionWithLoading,
-      messages: [...messagesWithoutLoading, finalReply],
-      session_id: activeSession.session_id || uuid,
-    }
-
-    setActiveSession(sessionWithReply)
   }
 
   const handleSetActiveSession = (session: ChatHistory) => {

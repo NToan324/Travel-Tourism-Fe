@@ -19,6 +19,7 @@ export const useAskQuestion = () => {
       queryClient.invalidateQueries({ queryKey: ['infiniteGetChatHistory'] })
     },
     onError: (error: IHttpErrorResponseDto) => {
+      if (error.message === 'canceled') return
       if (error.message) {
         toastError(`${error.message}`)
       } else {
@@ -37,6 +38,7 @@ export const useCreateSchedule = () => {
       queryClient.invalidateQueries({ queryKey: ['infiniteGetChatHistory'] })
     },
     onError: (error: IHttpErrorResponseDto) => {
+      if (error.message === 'canceled') return
       if (error.message) {
         toastError(`${error.message}`)
       } else {

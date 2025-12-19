@@ -15,7 +15,7 @@ import { FormControl, FormField, FormItem } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { PLACE } from '@/constant'
+import { TOPIC } from '@/constant'
 import { ScheduleSchema } from '@/schemas/schedule.schema'
 
 export default function ActivitiesCard({ index }: { index: number }) {
@@ -159,7 +159,7 @@ export default function ActivitiesCard({ index }: { index: number }) {
         {/* Add button */}
         <Button
           type="button"
-          onClick={() => append({ time_start: '', time_end: '', type: PLACE.FOOD, description: '' })}
+          onClick={() => append({ time_start: '', time_end: '', type: TOPIC.FOOD, description: '' })}
           variant="outline"
           className="w-full h-12"
         >

@@ -57,7 +57,7 @@ export default function HighlightedPost({ ...props }: HighlightedPostProps) {
           }}
           className="mt-4 text-blue-700 font-semibold hover:underline flex items-center gap-1"
         >
-          READ MORE <IoIosArrowForward />
+          Đọc thêm <IoIosArrowForward />
         </Link>
       </div>
     </div>

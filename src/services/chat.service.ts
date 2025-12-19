@@ -7,12 +7,16 @@ import { PaginatedResponse } from '@/types/common.type'
 
 class ChatService {
   askQuestion = async (payload: AskQuestion) => {
-    const response = await axios.post<AIResponse>('/ask', payload, { baseURL: process.env.NEXT_PUBLIC_CHAT_API_URL })
+    const response = await axios.post<AIResponse>('/ask', payload, {
+      signal: payload.signal,
+      baseURL: process.env.NEXT_PUBLIC_CHAT_API_URL,
+    })
     return response.data
   }
 
   createSchedule = async (payload: AskQuestion) => {
     const response = await axios.post<AIResponse>('/create-schedule', payload, {
+      signal: payload.signal,
       baseURL: process.env.NEXT_PUBLIC_CHAT_API_URL,
     })
     return response.data

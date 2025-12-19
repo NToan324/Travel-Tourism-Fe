@@ -49,9 +49,9 @@ export default function page() {
         className="min-h-screen flex flex-col justify-between items-center py-20 px-10 gap-6 bg-white"
       >
         <div className="flex flex-col justify-center items-center gap-2">
-          <p className="italic text-sm font-[550]">Plan your adventure</p>
+          <p className="italic text-sm font-[550]">Lên kế hoạch cho chuyến đi của bạn</p>
           <h3 className="uppercase text-[clamp(1.5rem,2vw,2.25rem)] font-bold text-center">
-            TRAVEL ESSENTIAL <span className="text-blue-800">TIPS</span>
+            <span className="text-blue-800">BÍ KIẾP</span> DU LỊCH HỮU ÍCH
           </h3>
         </div>
 

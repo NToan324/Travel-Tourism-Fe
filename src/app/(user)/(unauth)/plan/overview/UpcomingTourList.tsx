@@ -6,6 +6,7 @@ import { IoIosArrowRoundForward } from 'react-icons/io'
 import { TbEditCircle } from 'react-icons/tb'
 
 import UpcomingTourDetail from '@/app/(user)/(unauth)/plan/overview/UpcomingTourDetail'
+import { imagesPreview } from '@/components/main/Preview'
 import { Button } from '@/components/ui/button'
 import { ScheduleResponse } from '@/types/schedule.type'
 import { convertStringToDate } from '@/utils/helpers'
@@ -34,7 +35,7 @@ export default function UpcomingTourList({ data, setEditTour }: UpcomingTourList
               <div className="flex flex-col md:flex-row items-center gap-4 w-full">
                 <div className="md:w-[70px] w-full shrink-0 h-[100px] md:h-[50px] relative overflow-hidden">
                   <Image
-                    src={tour.trip_cover_image || '/images/beach.jpg'}
+                    src={tour.trip_cover_image || imagesPreview[tour.location] || '/images/beach.jpg'}
                     alt={tour.location}
                     fill
                     className="rounded-xl object-cover"

@@ -1,8 +1,10 @@
-import { MESSAGE_ROLE, RESPONSE_TYPE } from '@/constant'
+import { MESSAGE_ROLE, RESPONSE_TYPE } from '@/constant';
+
 
 export interface AskQuestion {
   session_id: string
   message: string
+  signal?: AbortSignal
 }
 
 export interface AIResponse {

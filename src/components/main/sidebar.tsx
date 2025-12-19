@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BsFileEarmarkText } from 'react-icons/bs'
-import { FaUserShield } from 'react-icons/fa'
+import { CiUser } from 'react-icons/ci'
 import { FiHome } from 'react-icons/fi'
+import { IoNewspaperOutline } from 'react-icons/io5'
 import { TbDatabaseShare } from 'react-icons/tb'
 
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -13,9 +13,9 @@ import { cn } from '@/lib/utils'
 
 const menu = [
   { icon: <FiHome size={26} />, key: 'Tổng quan', href: '/admin/dashboard' },
-  { icon: <BsFileEarmarkText size={26} />, key: 'Tài liệu', href: '/admin/documents' },
-  { icon: <TbDatabaseShare size={26} />, key: 'Dữ liệu RAG', href: '/admin/rag-data' },
-  { icon: <FaUserShield size={26} />, key: 'Phân quyền', href: '/admin/permission' },
+  { icon: <TbDatabaseShare size={26} />, key: 'Tài liệu', href: '/admin/documents' },
+  { icon: <IoNewspaperOutline size={26} />, key: 'Bài viết', href: '/admin/posts' },
+  { icon: <CiUser size={26} strokeWidth="0.8" />, key: 'Quản lý người dùng', href: '/admin/user' },
 ]
 
 export default function Sidebar() {

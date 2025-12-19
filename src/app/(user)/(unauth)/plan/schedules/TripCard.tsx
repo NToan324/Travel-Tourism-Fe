@@ -3,6 +3,7 @@ import { CalendarDays, Clock, Thermometer } from 'lucide-react'
 import { LuHotel } from 'react-icons/lu'
 
 import Loading from '@/components/main/loading'
+import { imagesPreview } from '@/components/main/Preview'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ScheduleResponse } from '@/types/schedule.type'
@@ -21,7 +22,7 @@ const TripCard = ({ data, handleViewTrip, handleEditTrip, handleAddToCalendar, i
     <Card key={data._id} className="overflow-hidden rounded-3xl border shadow-sm hover:shadow-md transition pt-0">
       <div className="relative h-40 w-full cursor-pointer group" onClick={() => handleViewTrip(data)}>
         <Image
-          src={data.trip_cover_image || '/images/beach.jpg'}
+          src={data.trip_cover_image || imagesPreview[data.location] || '/images/beach.jpg'}
           alt={data.location}
           fill
           className="object-cover absolute group-hover:scale-105 transition-transform duration-300"

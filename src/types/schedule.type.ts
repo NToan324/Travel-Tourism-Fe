@@ -1,4 +1,4 @@
-import { PLACE } from '@/constant'
+import { TOPIC } from '@/constant'
 import { GoogleCalendarEvent } from '@/utils/formatActivityToEvent'
 
 export interface SchedulePayload {
@@ -52,7 +52,7 @@ export interface Activity {
   time_start: string
   time_end: string
   description: string
-  type: PLACE
+  type: TOPIC
 }
 
 export interface Accommodation {

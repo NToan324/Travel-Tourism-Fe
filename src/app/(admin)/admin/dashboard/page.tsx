@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import HeaderTitleAdmin from '@admin/admin/(components)/Header'
 import RagBarTrend from '@admin/admin/dashboard/components/RagBarTrend'
 import RagCircleProgress from '@admin/admin/dashboard/components/RagCircleProgress'
 import RagDistributionSection from '@admin/admin/dashboard/components/RagDistributionSection'
@@ -15,30 +16,31 @@ export default function Page() {
   const [yearFilter, setYearFilter] = useState('2025')
   return (
     <div className="w-full space-y-10">
+      <HeaderTitleAdmin title="Bảng điều khiển quản trị" subTitle="Tổng quan về hoạt động và số liệu" />
       <RagDistributionSection
         metrics={[
           {
             value: 1284,
-            label: 'Total Documents',
+            label: 'Tổng tài liệu',
           },
           {
             value: 52,
-            label: 'Hà Nội Coverage',
+            label: 'Hà Nội',
             percent: 52,
           },
           {
             value: 23,
-            label: 'Đà Nẵng Coverage',
+            label: 'Đà Nẵng',
             percent: 23,
           },
           {
             value: 25,
-            label: 'TP.HCM Coverage',
+            label: 'TP.HCM',
             percent: 25,
           },
           {
             value: 14,
-            label: 'Huế Coverage',
+            label: 'Huế',
             percent: 14,
           },
         ]}
@@ -51,9 +53,9 @@ export default function Page() {
               <SelectValue placeholder="Hôm nay" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="today">Today</SelectItem>
-              <SelectItem value="week">This Week</SelectItem>
-              <SelectItem value="month">This Month</SelectItem>
+              <SelectItem value="today">Hôm nay</SelectItem>
+              <SelectItem value="week">Tuần này</SelectItem>
+              <SelectItem value="month">Tháng này</SelectItem>
             </SelectContent>
           </Select>
 

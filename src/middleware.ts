@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { jwtDecode } from 'jwt-decode'
 
 export function middleware(req: NextRequest) {
   const accessToken = req.cookies.get('accessToken')?.value || ''
@@ -19,6 +20,10 @@ export function middleware(req: NextRequest) {
   if (isProtectedRoute) {
     if (!accessToken) {
       return NextResponse.redirect(new URL('/signin', req.url))
+    }
+    const role = jwtDecode<{ role: string }>(accessToken).role
+    if (pathname.startsWith('/admin') && role !== 'admin') {
+      return NextResponse.redirect(new URL('/', req.url))
     }
   }
 

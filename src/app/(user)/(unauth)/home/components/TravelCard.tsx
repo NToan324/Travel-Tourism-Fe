@@ -28,7 +28,7 @@ export const TravelCard = ({
   description,
   _id,
   className,
-  buttonText = 'Explore Now',
+  buttonText = 'Khám phá ngay',
 }: TravelCardProps) => {
   return (
     <div

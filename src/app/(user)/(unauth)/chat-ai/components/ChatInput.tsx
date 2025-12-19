@@ -1,6 +1,6 @@
 import { Send } from 'lucide-react'
 import { IoIosClose } from 'react-icons/io'
-import { IoDocumentTextOutline } from 'react-icons/io5'
+import { IoDocumentTextOutline, IoSquare } from 'react-icons/io5'
 import { LuSquareDashedMousePointer } from 'react-icons/lu'
 
 import { Button } from '@/components/ui/button'
@@ -47,8 +47,8 @@ export default function ChatInput({
             className="w-full px-3 py-2 rounded-xl h-12 focus:outline-none focus:ring-0  text-sm"
           />
 
-          <Button onClick={handleSend} className="bg-blue-600 h-10 w-10 rounded-full" disabled={isPending}>
-            <Send className="size-4" />
+          <Button onClick={handleSend} className="bg-blue-600 h-10 w-10 rounded-full">
+            {isPending ? <IoSquare className="size-4" /> : <Send className="size-4" />}
           </Button>
         </div>
 

@@ -1,5 +1,7 @@
+'use client'
+
 import { useRouter } from 'next/navigation'
-import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { jwtDecode } from 'jwt-decode'
 
 import { toastError, toastSuccess } from '@/components/main/toastify'

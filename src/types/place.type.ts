@@ -1,11 +1,10 @@
-import { PLACE } from '@/constant';
-import { CityResponse } from './city.type';
-import { Session } from './common.type';
-
+import { TOPIC } from '@/constant'
+import { CityResponse } from './city.type'
+import { Session } from './common.type'
 
 export interface PlaceResponse {
   _id: string
-  type: PLACE
+  type: TOPIC
   name: string
   description: string
   image_urls: string[]
@@ -28,11 +27,32 @@ export interface PlaceWithRelevantResponse extends Omit<PlaceResponse, 'related_
 
 export interface PlaceRelevant {
   _id: string
-  type: PLACE
+  type: TOPIC
   name: string
   description: string
   opening_hours: string
   price_range: string
   image_urls: string[]
   city: Partial<CityResponse>
+}
+
+export interface CreatePlacePayload {
+  type: TOPIC
+  city_id: string
+  name: string
+  description?: string
+  image_urls?: string[]
+  opening_hours?: string
+  sections?: Session[]
+  price_range?: string
+  menu?: Menu[]
+  specialties?: string[]
+  event_date?: string
+  event_location?: string
+  related_posts?: string[]
+}
+
+export interface Menu {
+  item: string
+  price: string
 }

@@ -17,13 +17,13 @@ interface PreviewProps {
   ItineraryColumn?: number
 }
 
-export default function Preview({ data, className, ItineraryColumn = 2 }: PreviewProps) {
-  const imagesPreview: Record<string, string> = {
-    'Đà Nẵng': '/images/cau_vang.jpg',
-    'Thành phố Hồ Chí Minh': '/images/hochiminh.jpg',
-    'Hà Nội': '/images/hanoi.jpg',
-  }
+export const imagesPreview: Record<string, string> = {
+  'Đà Nẵng': '/images/cau_vang.jpg',
+  'Thành phố Hồ Chí Minh': '/images/hochiminh.jpg',
+  'Hà Nội': '/images/hanoi.jpg',
+}
 
+export default function Preview({ data, className, ItineraryColumn = 2 }: PreviewProps) {
   return (
     <div className={cn('bg-white rounded-3xl shadow p-6 overflow-y-auto', className)}>
       <h3 className="font-semibold text-lg mb-4 text-gray-800">Lịch trình chi tiết</h3>

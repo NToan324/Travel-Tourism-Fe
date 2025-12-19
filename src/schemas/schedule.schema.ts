@@ -1,13 +1,13 @@
 import { addDays } from 'date-fns'
 import { z } from 'zod'
 
-import { PLACE } from '@/constant'
+import { TOPIC } from '@/constant'
 
 const ActivitySchema = z.object({
   time_start: z.string().regex(/^\d{2}:\d{2}$/, 'Định dạng thời gian bắt đầu không hợp lệ (HH:MM)'),
   time_end: z.string().regex(/^\d{2}:\d{2}$/, 'Định dạng thời gian kết thúc không hợp lệ (HH:MM)'),
   description: z.string().nonempty('Mô tả là bắt buộc'),
-  type: z.enum(PLACE),
+  type: z.enum(TOPIC),
 })
 
 const ItinerarySchema = z.object({
@@ -64,7 +64,7 @@ export const scheduleValuesDefault: ScheduleSchema = {
           description: '',
           time_end: '',
           time_start: '',
-          type: PLACE.ACCOMMODATION,
+          type: TOPIC.ACCOMMODATION,
         },
       ],
     },

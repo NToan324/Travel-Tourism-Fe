@@ -181,11 +181,11 @@ export default function Header() {
         {!user && (
           <div className="flex flex-col gap-4 mt-10">
             <Link href="/signin" onClick={() => setOpenSidebar(false)}>
-              <Button className="w-full rounded-full bg-blue-700 text-white">Sign in</Button>
+              <Button className="w-full rounded-full bg-blue-700 text-white">Đăng nhập</Button>
             </Link>
             <Link href="/register" onClick={() => setOpenSidebar(false)}>
               <Button variant="outline" className="w-full rounded-full text-blue-700 border-blue-700">
-                Register
+                Đăng ký
               </Button>
             </Link>
           </div>

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Clock } from 'lucide-react'
 
 import Loading from '@/components/main/loading'
+import { imagesPreview } from '@/components/main/Preview'
 import { Button } from '@/components/ui/button'
 import { ScheduleResponse } from '@/types/schedule.type'
 
@@ -18,7 +19,7 @@ export default function TourCard({ ...props }: TourCardProps) {
     <div key={props._id} className="bg-white rounded-3xl shadow hover:shadow-md transition-all overflow-hidden ">
       <div className="relative h-40 overflow-hidden group cursor-pointer" onClick={() => props.handleViewDetail()}>
         <Image
-          src={'/images/cau_vang.jpg'}
+          src={props.trip_cover_image || imagesPreview[props.location] || '/images/beach.jpg'}
           alt={props.location}
           fill
           className="object-cover group-hover:scale-110 transition-transform duration-300 "
